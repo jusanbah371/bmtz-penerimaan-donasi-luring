@@ -751,4 +751,143 @@ Formulir mencakup nominal donasi, metode pembayaran, nama donatur, nomor WhatsAp
 ### F. Alur Alternatif (Alternative Flow)
 [Diisi sesuai SRS Master.]
 
-### G. Alur Pengecualian (Exception
+### G. Alur Pengecualian (Exception Flow)
+[Diisi sesuai SRS Master.]
+
+### H. Input
+[Diisi sesuai SRS Master.]
+
+### I. Output
+[Diisi sesuai SRS Master.]
+
+### J. Aturan Bisnis (Business Rules)
+[Diisi sesuai SRS Master.]
+
+### K. Kriteria Penerimaan (Acceptance Criteria)
+[Diisi sesuai SRS Master dan status setiap kriteria.]
+
+### L. Skenario Pengujian (Test Scenario)
+[Diisi berdasarkan kebutuhan yang telah ditetapkan.]
+
+### M. Catatan dan Hal yang Memerlukan Konfirmasi
+[Diisi apabila terdapat ketentuan yang belum jelas atau memerlukan konfirmasi.]
+
+---
+
+## 3.13 FR-013 — Laporan Penutupan Booth
+
+### A. Identitas Kebutuhan
+- **ID Requirement:** FR-013
+- **Nama Requirement:** Laporan Penutupan Booth
+- **Modul:** M5 — Donation Proof and Closing Report
+- **Aktor:** Petugas Booth dan Koordinator
+
+### B. Deskripsi
+[Diisi oleh anggota yang bertanggung jawab atas FR-013 berdasarkan SRS Master.]
+
+### C. Aktor yang Terlibat
+[Diisi sesuai SRS Master.]
+
+### D. Prakondisi (Precondition)
+[Diisi sesuai SRS Master.]
+
+### E. Alur Utama (Main Flow)
+[Diisi sesuai SRS Master.]
+
+### F. Alur Alternatif (Alternative Flow)
+[Diisi sesuai SRS Master.]
+
+### G. Alur Pengecualian (Exception Flow)
+[Diisi sesuai SRS Master.]
+
+### H. Input
+[Diisi sesuai SRS Master.]
+
+### I. Output
+[Diisi sesuai SRS Master.]
+
+### J. Aturan Bisnis (Business Rules)
+[Diisi sesuai SRS Master.]
+
+### K. Kriteria Penerimaan (Acceptance Criteria)
+[Diisi sesuai SRS Master dan status setiap kriteria.]
+
+### L. Skenario Pengujian (Test Scenario)
+[Diisi berdasarkan kebutuhan yang telah ditetapkan.]
+
+### M. Catatan dan Hal yang Memerlukan Konfirmasi
+[Diisi apabila terdapat ketentuan yang belum jelas atau memerlukan konfirmasi.]
+
+---
+
+## 3.14 FR-014 — Enkripsi dan Penghapusan Data Donatur Lokal
+
+### A. Identitas Kebutuhan
+- **ID Requirement:** FR-014
+- **Nama Requirement:** Enkripsi dan Penghapusan Data Donatur Lokal
+- **Modul:** M6 — Local Data Security
+- **Aktor:** Sistem
+
+### B. Deskripsi
+[Diisi oleh anggota yang bertanggung jawab atas FR-014 berdasarkan SRS Master.]
+
+### C. Aktor yang Terlibat
+[Diisi sesuai SRS Master.]
+
+### D. Prakondisi (Precondition)
+[Diisi sesuai SRS Master.]
+
+### E. Alur Utama (Main Flow)
+[Diisi sesuai SRS Master.]
+
+### F. Alur Alternatif (Alternative Flow)
+[Diisi sesuai SRS Master.]
+
+### G. Alur Pengecualian (Exception Flow)
+[Diisi sesuai SRS Master.]
+
+### H. Input
+[Diisi sesuai SRS Master.]
+
+### I. Output
+[Diisi sesuai SRS Master.]
+
+### J. Aturan Bisnis (Business Rules)
+[Diisi sesuai SRS Master.]
+
+### K. Kriteria Penerimaan (Acceptance Criteria)
+[Diisi sesuai SRS Master dan status setiap kriteria.]
+
+### L. Skenario Pengujian (Test Scenario)
+[Diisi berdasarkan kebutuhan yang telah ditetapkan.]
+
+### M. Catatan dan Hal yang Memerlukan Konfirmasi
+[Diisi apabila terdapat ketentuan yang belum jelas atau memerlukan konfirmasi.]
+
+---
+
+# BAB IV — PENUTUP
+
+## 4.1 Catatan dan Hal yang Memerlukan Konfirmasi
+
+Beberapa ketentuan dalam dokumen SRS masih memerlukan konfirmasi lebih lanjut sebelum ditetapkan sebagai kebutuhan final.
+
+Hal-hal yang perlu diperhatikan meliputi:
+
+1. Kriteria penerimaan yang masih berstatus `[USULAN]` perlu mendapatkan persetujuan dari pihak terkait.
+2. Informasi yang ditandai `[TBD]` perlu dilengkapi setelah memperoleh konfirmasi.
+3. Kesesuaian kebutuhan alokasi program pada FR-002 dengan struktur data transaksi perlu dikonfirmasi.
+4. Ketentuan sesi booth, penyimpanan lokal, dan sinkronisasi perlu diselaraskan antarfungsi agar tidak terjadi perbedaan interpretasi.
+5. Setiap anggota yang mengisi detail FR harus mengacu pada SRS Master versi 1.1.0 dan tidak menambahkan kebutuhan baru tanpa dasar atau konfirmasi.
+
+## 4.2 Riwayat Perubahan Dokumen
+
+| Versi | Tanggal | Deskripsi Perubahan | Penanggung Jawab |
+|---|---|---|---|
+| 0.1 | 28 November 2026 | Pembuatan kerangka awal dokumen requirement dan pengisian detail FR-001 serta FR-002. | Tim Dokumentasi |
+| 0.2 | - | Pengisian detail FR-003 sampai FR-014 dan penyesuaian hasil integrasi. | Tim Dokumentasi |
+| 1.0 | - | Penyelesaian dan pemeriksaan keseluruhan dokumen requirement. | Integrator |
+
+---
+
+**Catatan:** Dokumen ini merupakan dokumen kerja yang disusun berdasarkan SRS BMTZ-SRS-OFFLINE-001 versi 1.1.0. Setiap kebutuhan yang masih berstatus usulan atau membutuhkan konfirmasi tidak boleh dianggap sebagai ketentuan final sebelum memperoleh persetujuan pihak terkait.
