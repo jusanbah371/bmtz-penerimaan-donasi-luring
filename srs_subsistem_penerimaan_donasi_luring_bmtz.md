@@ -1,852 +1,1272 @@
-# SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+# SRS Subsistem Penerimaan Donasi Luring, Baitulmal Tazkia (BMTZ)
 
-## Subsistem Penerimaan Donasi Luring — BMTZ
-
-* **ID Dokumen:** BMTZ-SRS-OFFLINE-001
-* **Versi:** 0.2 (Revisi Pemenuhan Kebutuhan Dosen)
-* **Status:** Draft — Untuk Validasi Stakeholder
-* **Tanggal:** 4 November 2026
-* **Organisasi:** Baitulmal Tazkia
-* **Kelompok:** Kelompok 6
-* **Bahasa:** Indonesia
-* **Standar Acuan:** ISO/IEC/IEEE 29148:2018
-* **Acuan Kualitas Tambahan:** ISO/IEC 25010:2023
+**Versi 1.1.0 · 12 November 2026 · Tim Analis Kelompok 6**
 
 ---
 
-### Kontrol Dokumen
+## Table of Contents
 
-| Versi | Tanggal | Deskripsi Perubahan | Status |
-| :--- | :--- | :--- | :--- |
-| 0.1 | 21 Oktober 2026 | Penyusunan awal SRS berdasarkan workbook proyek dan informasi yang tersedia. | Draft |
-| 0.2 | 4 November 2026 | Penambahan Format Outline, Detail Proses Bisnis (As-Is & To-Be), Spesifikasi Field/Tipe Data/Validasi (Kamus Data), UI Mockup (Wireframe), dan metrik terukur pada NFR. | Draft |
-
-### Persetujuan Dokumen
-
-| Peran | Nama | Status Persetujuan |
-| :--- | :--- | :--- |
-| Perwakilan stakeholder BMTZ | Belum ditentukan | Belum disetujui |
-| Koordinator proyek | Belum ditentukan | Belum disetujui |
-| Perwakilan tim pengembang | Belum ditentukan | Belum disetujui |
-| Perwakilan penguji | Belum ditentukan | Belum disetujui |
-
-> **Catatan:** Dokumen ini merupakan spesifikasi awal untuk proses elisitasi, analisis, dan validasi kebutuhan. Kebutuhan berstatus kandidat belum boleh dianggap sebagai keputusan final sebelum memperoleh konfirmasi dari stakeholder yang berwenang.
+- [Informasi Dokumen](#informasi-dokumen)
+- [Riwayat Revisi](#riwayat-revisi)
+- [1. Pendahuluan](#1-pendahuluan)
+  - [1.1 Purpose (Tujuan)](#11-purpose-tujuan)
+  - [1.2 Scope (Ruang Lingkup)](#12-scope-ruang-lingkup)
+  - [1.3 Product perspective (Perspektif Produk)](#13-product-perspective-perspektif-produk)
+  - [1.4 Product functions (Fungsi Produk)](#14-product-functions-fungsi-produk)
+  - [1.5 User characteristics (Karakteristik Pengguna)](#15-user-characteristics-karakteristik-pengguna)
+  - [1.6 Limitations (Batasan)](#16-limitations-batasan)
+  - [1.7 Assumptions and dependencies (Asumsi dan Ketergantungan)](#17-assumptions-and-dependencies-asumsi-dan-ketergantungan)
+  - [1.8 Apportioning of requirements (Prioritas Kebutuhan)](#18-apportioning-of-requirements-prioritas-kebutuhan)
+- [2. References (Referensi)](#2-references-referensi)
+- [3. Specific requirements (Persyaratan Spesifik)](#3-specific-requirements-persyaratan-spesifik)
+  - [3.1 External interfaces (Antarmuka Eksternal)](#31-external-interfaces-antarmuka-eksternal)
+  - [3.2 Functions (Persyaratan Fungsional)](#32-functions-persyaratan-fungsional)
+  - [3.3 Usability requirements (Persyaratan Kegunaan)](#33-usability-requirements-persyaratan-kegunaan)
+  - [3.4 Performance requirements (Persyaratan Kinerja)](#34-performance-requirements-persyaratan-kinerja)
+  - [3.5 Logical database requirements (Persyaratan Basis Data Logis)](#35-logical-database-requirements-persyaratan-basis-data-logis)
+  - [3.6 Design constraints (Batasan Desain)](#36-design-constraints-batasan-desain)
+  - [3.7 Standards compliance (Kepatuhan pada Standar)](#37-standards-compliance-kepatuhan-pada-standar)
+  - [3.8 Software system attributes (Atribut Sistem Perangkat Lunak)](#38-software-system-attributes-atribut-sistem-perangkat-lunak)
+  - [3.9 Supporting information (Informasi Pendukung)](#39-supporting-information-informasi-pendukung)
+- [4. Verification (Verifikasi)](#4-verification-verifikasi)
+- [5. Appendices (Lampiran)](#5-appendices-lampiran)
+  - [5.1 Glosarium istilah domain](#51-glosarium-istilah-domain)
+  - [5.2 Akronim dan singkatan](#52-akronim-dan-singkatan)
+  - [5.3 Requirements Traceability Matrix (RTM)](#53-requirements-traceability-matrix-rtm)
+  - [5.4 Isu terbuka dan kandidat change request](#54-isu-terbuka-dan-kandidat-change-request)
+  - [5.5 Pemetaan ke ISO/IEC/IEEE 29148](#55-pemetaan-ke-isoiecieee-29148)
+  - [5.6 Persetujuan](#56-persetujuan)
+  - [5.7 Notasi BPMN 2.0 XML (as-is)](#57-notasi-bpmn-20-xml-as-is)
 
 ---
 
-## DAFTAR ISI (FORMAT OUTLINE)
+## Informasi Dokumen
 
-* **Kontrol Dokumen & Persetujuan Dokumen**
-* **Daftar Isi (Format Outline)**
-* **1. Pendahuluan**
-  * 1.1 Tujuan Dokumen
-  * 1.2 Ruang Lingkup Produk
-  * 1.3 Tujuan Bisnis
-  * 1.4 Definisi dan Singkatan
-  * 1.5 Referensi
-  * 1.6 Ikhtisar Dokumen (Format Outline SRS)
-* **2. Deskripsi Umum & Proses Bisnis**
-  * 2.1 Perspektif Produk
-  * 2.2 Analisis dan Alur Proses Bisnis (As-Is & To-Be)
-    * 2.2.1 Proses Bisnis Saat Ini (As-Is) dan Permasalahan
-    * 2.2.2 Proses Bisnis Usulan (To-Be) & Tabel Skenario Operasional
-    * 2.2.3 Diagram Proses Bisnis (BPMN / Swimlane Diagram)
-  * 2.3 Kelas Pengguna dan Pemangku Kepentingan
-  * 2.4 Lingkungan Operasional
-  * 2.5 Batasan dan Ketergantungan
-  * 2.6 Asumsi dan Hal yang Belum Dipastikan
-* **3. Kebutuhan Fungsional**
-  * 3.1 Pencatatan Donasi (FR-01 s.d. FR-03)
-  * 3.2 Operasi Luring & Sinkronisasi (FR-04 s.d. FR-07)
-  * 3.3 Serah-Terima Uang Tunai (FR-08 s.d. FR-09)
-  * 3.4 Pelaporan dan Pencarian (FR-10 s.d. FR-13)
-  * 3.5 Akses dan Pengelolaan Data (FR-14 s.d. FR-16)
-* **4. Kebutuhan Antarmuka Eksternal & UI Mockup**
-  * 4.1 Kebutuhan Antarmuka Pengguna
-  * 4.2 Rancangan Antarmuka Pengguna (UI Mockup / Wireframe)
-    * 4.2.1 Mockup 1: Halaman Login & Pembukaan Sesi Booth
-    * 4.2.2 Mockup 2: Halaman Utama Pencatatan Donasi (Mode Online/Offline)
-    * 4.2.3 Mockup 3: Halaman Antrean Sinkronisasi & Riwayat Transaksi Lokal
-    * 4.2.4 Mockup 4: Halaman Penutupan Sesi & Serah-Terima Tunai
-  * 4.3 Antarmuka Perangkat Keras
-  * 4.4 Antarmuka Perangkat Lunak
-  * 4.5 Antarmuka Komunikasi
-* **5. Kebutuhan Data (Spesifikasi Field, Tipe Data, dan Validasi)**
-  * 5.1 Daftar Entitas Data Awal
-  * 5.2 Spesifikasi Detail Field, Tipe Data, dan Aturan Validasi (Kamus Data)
-    * 5.2.1 Tabel `transactions` (Transaksi Donasi)
-    * 5.2.2 Tabel `booth_sessions` (Sesi Operasional Booth)
-    * 5.2.3 Tabel `cash_handovers` (Serah-Terima Uang Tunai)
-    * 5.2.4 Tabel `sync_queues` (Antrean Sinkronisasi Lokal)
-    * 5.2.5 Tabel `audit_logs` (Catatan Aktivitas / Audit Trail)
-  * 5.3 Integritas dan Konsistensi Data
-  * 5.4 Privasi dan Retensi
-* **6. Kebutuhan Nonfungsional (Non-Functional Requirements)**
-  * 6.1 Keamanan (Security)
-  * 6.2 Keandalan dan Ketersediaan (Reliability & Availability)
-  * 6.3 Kinerja dan Efisiensi (Performance Efficiency)
-  * 6.4 Usabilitas dan Kompatibilitas (Usability & Compatibility)
-  * 6.5 Kemudahan Pemeliharaan dan Portabilitas (Maintainability & Portability)
-* **7. Aturan Bisnis dan Penanganan Pengecualian**
-* **8. Kriteria Penerimaan dan Verifikasi**
-* **9. Matriks Keterlacakan Awal (RTM)**
-* **10. Isu Terbuka dan Validasi**
-* **11. Pengelolaan Perubahan Kebutuhan**
-* **12. Penutup**
+| Item | Isi |
+| :--- | :--- |
+| **Proyek** | Subsistem Penerimaan Donasi Luring (Offline-First Donation Booth System), Baitulmal Tazkia (BMTZ) |
+| **ID dokumen** | BMTZ-SRS-OFFLINE-001 |
+| **Kelompok** | Kelompok 6, Klaster Kanal dan Luring |
+| **Program studi** | Sistem Informasi STMIK Tazkia, Gasal 2026/2027 |
+| **Standar acuan** | ISO/IEC/IEEE 29148:2018 (subklausul 8.5.2 dan 9.6); pemetaan bab di 5.5 |
+| **Acuan kualitas tambahan** | ISO/IEC 25010:2023 dan Undang-Undang Nomor 27 Tahun 2022 (PDP) |
+| **Versi** | 1.1.0 (gabungan SRS v1.0.0 dan dokumen Kebutuhan Fungsional) |
+| **Tanggal dokumen** | 12 November 2026 |
+| **Penulis** | Tim Analis Kelompok 6 |
+| **Status** | Baseline candidate. Belum ada sign-off PIC BMTZ. Butir bertanda `[TBD]` menunggu walkthrough; butir bertanda `[USULAN]` ditambahkan saat penggabungan dan belum dikonfirmasi |
+| **Sign-off PIC** | Belum (lihat 5.6) |
+
+## Riwayat Revisi
+
+| Versi | Tanggal | Perubahan | Penulis | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1** | 21/10/2026 | Draf awal struktur ISO 29148 berbasis analisis awal workbook | Tim Analis Kelompok 6 | Draft Review |
+| **0.9** | 04/11/2026 | Pelengkapan notasi BPMN XML, kamus data rinci, UI mockup, dan NFR terukur | Tim Analis Kelompok 6 | Internal Review |
+| **1.0.0** | 04/11/2026 | Pembekuan baseline candidate SRS Minggu 4 untuk walkthrough PIC dan dosen | Kelompok 6 dan PIC BMTZ | Ready for Sign-Off |
+| **1.1.0** | 12/11/2026 | Penggabungan SRS v1.0.0 dengan dokumen Kebutuhan Fungsional (6 FR menjadi 14 FR); penyusunan ulang bab; penambahan diagram Mermaid (proses as-is dan to-be, konteks, modul, use case, ERD, status, sekuens); RTM disusun ulang dengan ID task as-is | Tim Analis Kelompok 6 | Draft Review |
+
+> **Catatan penggabungan:** Penomoran FR mengikuti dokumen Kebutuhan Fungsional (`FR-001` sampai `FR-014`). Enam FR pada SRS v1.0.0 dipetakan ke penomoran baru di 5.3.1. Butir yang tidak ada pada kedua sumber dan ditambahkan penyusun diberi label `[USULAN]`; isu yang ditemukan saat penggabungan dicatat di 5.4.
+>
+> **Data fiktif:** Seluruh nama, nomor, dan nominal pada contoh layar dan acceptance criteria adalah data fiktif untuk ilustrasi.
+>
+> **Label status:** `[TBD]` = menunggu konfirmasi PIC pada walkthrough. `[USULAN]` = usulan penyusun. `[BASELINE]` = berasal dari SRS v1.0.0 atau dokumen FR tanpa perubahan makna.
 
 ---
 
 ## 1. Pendahuluan
 
-### 1.1 Tujuan Dokumen
-Dokumen Software Requirements Specification (SRS) ini mendefinisikan kebutuhan awal perangkat lunak untuk Subsistem Penerimaan Donasi Luring Baitulmal Tazkia.
+### 1.1 Purpose (Tujuan)
+Dokumen ini menetapkan kebutuhan fungsional dan nonfungsional Subsistem Penerimaan Donasi Luring (*Offline-First Donation Booth System*) milik Baitulmal Tazkia (BMTZ). Subsistem ini membantu petugas booth mencatat donasi di lokasi acara tanpa bergantung pada koneksi internet, menyinkronkannya ke server pusat tanpa data ganda, mencatat serah terima kas secara berjenjang beserta jejak audit selisih, menerbitkan bukti donasi elektronik, dan menyajikan laporan penutupan booth.
 
-Dokumen ini bertujuan untuk:
-1. Mendefinisikan ruang lingkup dan batasan subsistem.
-2. Mengidentifikasi kebutuhan fungsional dan nonfungsional.
-3. Menetapkan kebutuhan awal terkait pencatatan donasi dalam kondisi koneksi internet tidak stabil.
-4. Menjelaskan kebutuhan pengelolaan transaksi, sinkronisasi data, dan pelaporan penerimaan.
-5. Menjadi dasar perancangan, implementasi, pengujian, dan validasi bersama stakeholder.
-6. Menyediakan keterlacakan antara kebutuhan, sumber, dan metode verifikasi.
+**Sasaran pembaca dan bagian yang paling perlu dibaca:**
 
-### 1.2 Ruang Lingkup Produk
-Subsistem Penerimaan Donasi Luring merupakan bagian dari sistem penerimaan donasi Baitulmal Tazkia yang digunakan dalam kegiatan pengumpulan donasi melalui booth di pusat perbelanjaan, masjid, dan lokasi acara.
+| Pembaca | Kebutuhan | Bagian utama |
+| :--- | :--- | :--- |
+| **Dosen penguji dan pembimbing (MISI.304 dan MISI.305)** | Verifikasi kepatuhan terhadap ISO/IEC/IEEE 29148:2018 dan bukti pemenuhan CMMI Level 3 (*Requirements Development* dan *Requirements Management*) | 1.2, 3.2, Bab 4, 5.3, 5.5 |
+| **Pengembang dan tim konstruksi (MISI.302 dan MISI.303)** | Masukan untuk Class Diagram, Sequence Diagram, skema database ORM, REST API contract, dan unit test | 3.1, 3.2, 3.5, 3.6, 3.8 |
+| **Tim pendamping Semester 5 (MISI.501)** | Evaluasi arsitektur (Review Checkpoint RC-1 sampai RC-6), integrasi deployment, dan audit keamanan | 1.3, 3.6, 3.8 |
+| **Klien / PIC Baitulmal Tazkia** | Landasan komitmen formal (*sign-off*) atas lingkup yang akan dibangun | 1.2, 1.3, 1.4, 3.2.1, 5.6 |
 
-Subsistem ini direncanakan untuk mendukung pencatatan donasi menggunakan perangkat yang koneksi internetnya tidak selalu tersedia, pengelolaan informasi transaksi, serta pengiriman data ke sistem pusat ketika koneksi tersedia.
+### 1.2 Scope (Ruang Lingkup)
+**Nama produk:** Subsistem Penerimaan Donasi Luring BMTZ.
 
-Ruang lingkup awal mencakup:
-* Pencatatan donasi tunai, QRIS, dan kartu.
-* Penyimpanan transaksi ketika koneksi internet tidak tersedia.
-* Sinkronisasi transaksi ke sistem pusat ketika koneksi tersedia.
-* Penanganan potensi duplikasi transaksi.
-* Pencatatan serah-terima uang tunai beserta tahapan yang dapat ditelusuri.
-* Penyusunan rekap penerimaan berdasarkan sesi atau acara.
-* Dukungan pertukaran data dengan subsistem terkait melalui kontrak API yang disepakati.
+**Dalam lingkup:**
+- **Pencatatan donasi offline-first:** Donasi tunai, QRIS, dan kartu (EDC manual) dicatat pada perangkat petugas booth tanpa bergantung pada koneksi internet yang konstan.
+- **Sesi booth:** Pembukaan dan penutupan sesi, serta pengaitan setiap donasi dengan sesi aktif.
+- **Sinkronisasi dan penanganan antrean:** Antrean transaksi dikirim otomatis ke backend pusat saat jaringan pulih, dilengkapi *idempotency key* untuk mencegah data ganda.
+- **Serah terima kas berjenjang:** Pencatatan dan verifikasi serah terima uang tunai dari Petugas Booth ke Koordinator Lapangan, lalu ke Bagian Keuangan Pusat, beserta jejak audit selisih (*discrepancy log*).
+- **Bukti donasi elektronik (*e-receipt*):** Penerbitan otomatis lewat WhatsApp bagi donatur yang memberikan nomor kontak valid.
+- **Laporan penutupan (*closing report*):** Rekapitulasi transaksi booth per sesi kasir dan per acara.
+- **Perlindungan data donatur:** Pada penyimpanan lokal (enkripsi dan penghapusan otomatis setelah sinkron).
 
-*Detail teknis, aturan operasional, dan kewenangan pengguna masih perlu divalidasi.*
+**Tetap manual `[USULAN, belum dikonfirmasi PIC]`:**
+- Penerimaan uang tunai dan penyerahan fisik uang antarperan; sistem hanya mencatat dan membandingkan hasil hitung fisik dengan catatan sistem.
+- Penghitungan uang tunai fisik oleh manusia.
 
-### 1.3 Tujuan Bisnis
+**Di luar lingkup:**
+- Perangkat keras EDC (*Electronic Data Capture*) fisik dan negosiasi kontrak dengan penyedia merchant kartu kredit/debit.
+- Pencatatan jurnal umum akuntansi keuangan (dikelola Subsistem Balaka / Keuangan).
+- Pengelolaan kampanye penggalangan dana dan target program donasi (dikelola Subsistem Manajemen Kampanye).
 
-| ID Tujuan | Tujuan Bisnis |
+**Batas sistem:** Aplikasi berjalan di sisi perangkat petugas (Web/PWA Client) dengan IndexedDB lokal dan backend API mandiri. Setiap subsistem memiliki database dan deployment sendiri; komunikasi antarsubsistem hanya melalui REST API Contract tanpa *foreign key* lintas database.
+
+#### 1.2.1 Tujuan bisnis (Business Goals)
+
+| ID | Tujuan bisnis | Metrik keberhasilan terukur |
+| :--- | :--- | :--- |
+| **BG-01** | Mendukung pencatatan donasi booth luring tanpa bergantung pada jaringan internet | 100% donasi tetap tercatat di lokasi berjaringan buruk (*zero data loss* lokal) |
+| **BG-02** | Menghilangkan duplikasi data donasi akibat retry jaringan saat sinkronisasi | 0% data ganda di database pusat (100% *idempotency pass*) |
+| **BG-03** | Menyediakan jejak audit serah terima uang tunai yang akuntabel | 100% transaksi tunai dapat ditelusuri penyerah, penerima, dan selisihnya |
+| **BG-04** | Mempercepat pencatatan donasi di lokasi acara yang ramai | Input satu donasi tunai tanpa data donatur kurang dari 5 detik |
+| **BG-05** | Menyediakan transparansi laporan penutupan kasir per sesi booth | Rekap penutupan sesi tersedia begitu kasir ditutup |
+
+### 1.3 Product perspective (Perspektif Produk)
+
+#### 1.3.1 Proses bisnis: kondisi sekarang (as-is) dan usulan (to-be) `[DRAF]`
+Proses *as-is* diturunkan dari model BPMN 2.0 yang notasi XML-nya ada di 5.7 (dapat dibuka di `demo.bpmn.io`). Diagram di bawah menyajikan model yang sama dalam Mermaid, dengan satu swimlane per peran. Nama peran dan urutan rinci belum divalidasi PIC. ID task (`T-01` sampai `T-07`) dipakai di RTM (5.3) dan dipertahankan stabil.
+
+**Kondisi sekarang (as-is):**
+
+```mermaid
+flowchart TD
+    subgraph Petugas["Petugas Booth"]
+        Start(["Donatur datang ke booth"]) --> T01["T-01 Menerima uang / QRIS statis"]
+        T01 --> T02["T-02 Mencatat donasi pada kertas / form nota"]
+        T02 --> T03["T-03 Menyerahkan fisik uang ke koordinator di akhir sesi"]
+    end
+    subgraph Koordinator["Koordinator Lapangan"]
+        T03 --> T04["T-04 Menghitung dan rekap total uang tunai"]
+        T04 --> T05["T-05 Setor kas ke Bagian Keuangan Pusat"]
+    end
+    subgraph Keuangan["Bagian Keuangan"]
+        T05 --> T06["T-06 Memverifikasi setoran kas"]
+        T06 --> T07["T-07 Entri ulang data form kertas ke spreadsheet"]
+        T07 --> End(["Donasi terbuka di spreadsheet"])
+    end
+```
+*Gambar 1.1. Model proses as-is (setara BPMN 2.0, draf)*
+
+**Usulan (to-be):** Diagram berikut menggambarkan alur usulan: pencatatan lokal, pengecekan jaringan, sinkronisasi dengan pengecekan *idempotency key*, *e-receipt*, dan serah terima kas dengan pemeriksaan selisih.
+
+```mermaid
+flowchart TD
+    subgraph ClientApp["Petugas Booth (Client App)"]
+        Start(["Mulai sesi booth"]) --> TerimaDonasi["Terima donasi dari donatur"]
+        TerimaDonasi --> PilihMetode{"Pilih metode pembayaran"}
+        PilihMetode -- Tunai --> InputTunai["Terima uang tunai dan input form"]
+        PilihMetode -- QRIS / Kartu --> InputNonTunai["Tampilkan QRIS / catat referensi EDC"] --> InputForm["Input data transaksi"]
+        InputTunai --> CekNet{"Cek jaringan internet"}
+        InputForm --> CekNet
+        CekNet -- Offline --> SimpanLokal["Simpan ke IndexedDB lokal dan buat UUID v7"]
+        SimpanLokal --> StatusPending["Tampilkan status Pending Sync"]
+        StatusPending --> OnlineKembali["Koneksi terhubung kembali"]
+        OnlineKembali --> KirimAPI["Kirim API sync ke backend pusat"]
+        CekNet -- Online --> KirimAPI
+        
+        SesiSelesai["Sesi selesai: hitung kas tunai fisik"] --> AjukanHandover["Serahkan kas dan ajukan handover"]
+    end
+
+    subgraph Backend["Subsistem Backend Luring"]
+        KirimAPI --> CekIdem{"Cek idempotency key"}
+        CekIdem -- Key baru --> SimpanDB["Validasi skema dan simpan ke DB pusat"]
+        CekIdem -- Key sudah ada --> Return200["Kembalikan data lama 200 OK / lewati"]
+        SimpanDB --> CekWA{"Ada nomor WhatsApp?"}
+        CekWA -- Ya --> PicuWA["Picu notifikasi e-receipt"] --> UpdateSynced["Perbarui status SYNCED"]
+        CekWA -- Tidak --> UpdateSynced
+    end
+
+    subgraph KoordKeu["Koordinator dan Keuangan"]
+        AjukanHandover --> BukaHandover["Terima uang fisik dan buka menu handover"]
+        BukaHandover --> BandingKas{"Bandingkan kas fisik dan sistem"}
+        BandingKas -- Sesuai --> InputPIN["Input PIN otentikasi dan setujui"]
+        BandingKas -- Selisih --> WajibCatatan["Wajib isi catatan alasan selisih"] --> InputPIN
+        InputPIN --> SesiTerkunci(["Sesi booth terkunci dan ditutup"])
+    end
+```
+*Gambar 1.2. Alur usulan (to-be)*
+
+**Perbandingan task as-is dengan usulan:**
+
+| ID | Task as-is | Pelaksana | Usulan (to-be) | Batas sistem |
+| :--- | :--- | :--- | :--- | :--- |
+| **T-01** | Menerima uang / QRIS statis | Petugas Booth | Donasi dicatat pada form PWA; transaksi QRIS dan EDC wajib memuat ID referensi eksternal | Penerimaan fisik tetap manual; pencatatan didukung |
+| **T-02** | Mencatat donasi pada kertas / form nota | Petugas Booth | Form donasi digital tersimpan lokal dengan UUID v7 dan status `PENDING` | Didukung |
+| **T-03** | Menyerahkan fisik uang ke koordinator di akhir sesi | Petugas Booth | Berita acara digital tahap `OFFICER_TO_COORD` | Penyerahan fisik tetap manual; pencatatan didukung |
+| **T-04** | Menghitung dan rekap total uang tunai | Koordinator Lapangan | Sistem menghitung total kas menurut log; koordinator memasukkan kas fisik; selisih dihitung otomatis | Didukung |
+| **T-05** | Setor kas ke Bagian Keuangan Pusat | Koordinator Lapangan | Berita acara digital tahap `COORD_TO_FINANCE` | Penyerahan fisik tetap manual; pencatatan didukung |
+| **T-06** | Memverifikasi setoran kas | Bagian Keuangan | Verifikasi dan persetujuan dengan PIN pada berita acara | Didukung |
+| **T-07** | Entri ulang data form kertas ke spreadsheet | Bagian Keuangan | Digantikan sinkronisasi otomatis dan Laporan Penutupan | Digantikan |
+
+#### 1.3.2 Posisi di antara subsistem lain
+Subsistem berjalan sebagai aplikasi mandiri dalam ekosistem BMTZ yang terdistribusi. Subsistem hanya bertukar data lewat kontrak REST API, tanpa *foreign key* lintas database.
+
+```mermaid
+flowchart TD
+    PWA["Petugas Booth<br/>PWA Client + IndexedDB"] -- "HTTPS REST / JSON" --> Backend["Backend Subsistem Luring<br/>(Kelompok 6)"]
+    Relawan["Subsistem Relawan dan<br/>Operasional Acara"] -- "IF-03" --> Backend
+    Backend <-- "IF-02 QRIS" --> PG["Payment Gateway Artivisi"]
+    Backend -- "IF-01" --> Donatur["Subsistem Donasi dan<br/>Akun Donatur"]
+    Backend -- "IF-04" --> Rekon["Subsistem Rekonsiliasi<br/>dan Settlement"]
+    Backend -- "IF-05 (usulan)" --> Notif["Notification Gateway<br/>WhatsApp"]
+```
+*Gambar 1.3. Konteks sistem*
+
+| Pihak | Arah | Data |
+| :--- | :--- | :--- |
+| **Subsistem Donasi dan Akun Donatur** | Keluar | Identitas dan histori donatur pusat |
+| **Payment Gateway Artivisi** | Dua arah | Kanal QRIS dan status transaksi QRIS |
+| **Subsistem Relawan dan Operasional Acara** | Masuk | Penugasan petugas dan sesi booth |
+| **Subsistem Rekonsiliasi dan Settlement** | Keluar | Sumber data audit setoran tunai dan QRIS |
+| **Notification Gateway WhatsApp `[USULAN]`** | Keluar | Permintaan pengiriman *e-receipt* |
+
+### 1.4 Product functions (Fungsi Produk)
+Subsistem dibagi menjadi enam modul fungsional (`M1` sampai `M6`). Fungsi tiap modul dirinci lewat *use case* di 3.2.1 dan FR di 3.2.2.
+
+```mermaid
+flowchart TD
+    subgraph Eksternal["Sistem eksternal"]
+        RelawanExt["Relawan dan Operasional Acara"]
+        DonasiExt["Donasi dan Akun Donatur"]
+        RekonExt["Rekonsiliasi dan Settlement"]
+        NotifExt["Notification Gateway WhatsApp"]
+    end
+
+    subgraph Peran["Peran pengguna"]
+        Petugas["Petugas Booth"]
+        Koord["Koordinator Lapangan"]
+        Keu["Staf Keuangan Pusat"]
+        Admin["System Administrator"]
+    end
+
+    subgraph Subsistem["Subsistem Penerimaan Donasi Luring"]
+        M1["M1 Sesi booth"]
+        M2["M2 Pencatatan donasi luring"]
+        M3["M3 Sinkronisasi dan antrean"]
+        M4["M4 Serah terima kas berjenjang"]
+        M5["M5 Bukti donasi dan laporan penutupan"]
+        M6["M6 Keamanan data lokal"]
+    end
+
+    RelawanExt --> M1
+    Petugas --> M1
+    Petugas --> M2
+    Petugas --> M3
+    Petugas --> M4
+    Koord --> M4
+    Koord --> M5
+    Keu --> M4
+    Keu --> M5
+    Admin -.-> M3
+
+    M1 --> M2
+    M1 --> M4
+    M6 -.-> M2
+    M6 -.-> M3
+    M2 --> M3
+    M3 --> RekonExt
+    M3 --> DonasiExt
+    M3 --> M5
+    M5 --> NotifExt
+```
+*Gambar 1.4. Peta modul*
+
+| ID | Modul | Ringkasan fungsi | Use case | Kebutuhan |
+| :--- | :--- | :--- | :--- | :--- |
+| **M1** | Sesi booth | Membuka dan menutup sesi booth; mengaitkan donasi dengan sesi aktif | UC-01 | FR-005 |
+| **M2** | Pencatatan donasi luring | Form donasi, validasi nominal dan kontak, ID referensi eksternal, penyimpanan lokal berstatus `PENDING` | UC-02 | FR-001, FR-002, FR-003, FR-004 |
+| **M3** | Sinkronisasi dan antrean | Sinkronisasi otomatis dan manual, tampilan antrean, retry, penolakan duplikasi | UC-03, UC-04, UC-05 | FR-006, FR-007, FR-008, FR-009 |
+| **M4** | Serah terima kas berjenjang | Berita acara petugas ke koordinator dan koordinator ke keuangan; selisih kas dan jejak audit | UC-06, UC-07 | FR-010, FR-011 |
+| **M5** | Bukti donasi dan laporan penutupan | *e-Receipt* WhatsApp; laporan penutupan per sesi dan per acara | UC-08, UC-09 | FR-012, FR-013 |
+| **M6** | Keamanan data lokal | Enkripsi data donatur di penyimpanan lokal dan penghapusan otomatis setelah `SYNCED` | UC-10 | FR-014 |
+
+### 1.5 User characteristics (Karakteristik Pengguna)
+
+| Peran | Keahlian teknis | Tanggung jawab utama | Akses sistem | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Petugas Booth (relawan)** | Dasar (pengguna awam) | Mencatat transaksi donasi, menjaga fisik kas, memulai penutupan sesi booth | Mobile PWA: input donasi, lihat antrean offline, permintaan tutup sesi | `[BASELINE]` |
+| **Koordinator Lapangan** | Menengah | Mengawasi booth, menerima serah terima kas dari petugas, rekap per acara | Mobile/Web: setujui handover, log selisih, ringkasan acara | `[BASELINE]` |
+| **Staf Keuangan Pusat** | Tinggi (akuntan) | Memverifikasi setoran akhir dari koordinator, audit selisih kasir | Web Admin: persetujuan handover keuangan, audit settlement | `[BASELINE]` |
+| **System Administrator** | Sangat tinggi (IT Ops) | Pengelolaan penugasan booth, konfigurasi API key, monitoring error log sinkronisasi | Portal Admin akses penuh | `[BASELINE]`; belum ada FR (lihat OI-05) |
+| **Donatur** | Beragam | Menerima *e-receipt* bila memberikan nomor kontak; bukan pengguna sistem | Tidak ada | `[USULAN]` |
+
+### 1.6 Limitations (Batasan)
+- Subsistem harus tetap berfungsi pada koneksi tidak stabil (3G/4G buruk) atau sepenuhnya *offline* selama acara berlangsung.
+- Data donatur (nama dan kontak) termasuk data pribadi menurut Undang-Undang Nomor 27 Tahun 2022; kontak donatur bersifat opsional (prinsip minimisasi data).
+- Kredensial, token, dan *secret key* tidak boleh disimpan di repository Git.
+- Data subsistem lain hanya boleh diakses lewat REST API, bukan lewat database langsung.
+- Perangkat EDC fisik dan kontrak merchant berada di luar tanggung jawab proyek ini.
+- Platform backend (Node.js atau Java Spring Boot) belum ditetapkan `[TBD]`; lihat `DC-05`.
+
+### 1.7 Assumptions and dependencies (Asumsi dan Ketergantungan)
+
+| ID | Asumsi atau ketergantungan | Status | Tindakan bila tidak terpenuhi `[USULAN]` |
+| :--- | :--- | :--- | :--- |
+| **DEP-01** | Kontrak API Donasi dan Akun Donatur siap dikonsumsi untuk sinkronisasi donatur pusat | Dependency (Minggu 5) | `IF-01` ditunda; sinkronisasi donatur pusat dijadwalkan ulang lewat *change control* |
+| **DEP-02** | Payment Gateway Artivisi menyediakan endpoint validasi status QRIS | Dependency | Verifikasi QRIS memakai ID referensi yang dicatat manual |
+| **DEP-03** | Data penugasan petugas booth diambil dari Subsistem Relawan dan Operasional Acara | Dependency | Penugasan petugas diinput manual oleh System Administrator |
+| **ASM-01** | Perangkat petugas memiliki kapasitas penyimpanan lokal IndexedDB minimal 50 MB | Assumption validated | Kapasitas `NFR-PER-02` ditinjau ulang |
+| **ASM-02** | Petugas menyinkronkan data selambat-lambatnya 12 jam setelah acara selesai | Operational rule | Koordinator menindaklanjuti antrean yang belum sinkron sebelum handover |
+
+### 1.8 Apportioning of requirements (Prioritas Kebutuhan)
+Prioritas memakai MoSCoW. Nilai bertanda `*` adalah usulan penyusun karena sumber tidak memberi prioritas eksplisit.
+
+| Prioritas | Kebutuhan |
 | :--- | :--- |
-| **BG-01** | Mendukung pencatatan penerimaan donasi secara konsisten pada kegiatan booth luring. |
-| **BG-02** | Mengurangi risiko kehilangan dan duplikasi data transaksi. |
-| **BG-03** | Mendukung sinkronisasi data dari perangkat petugas ke sistem pusat. |
-| **BG-04** | Mendukung penelusuran tahapan serah-terima uang tunai. |
-| **BG-05** | Menyediakan rekap penerimaan donasi berdasarkan sesi atau acara. |
-| **BG-06** | Mendukung pertukaran data dengan subsistem terkait sesuai kontrak antarmuka yang disepakati. |
+| **Must** | `FR-001`, `FR-006`, `FR-009`, `FR-010`, `FR-011`, `FR-013` (dari SRS v1.0.0); `FR-002*`, `FR-003*`, `FR-004*`, `FR-005*`, `FR-008*`, `FR-014*` |
+| **Should** | `FR-012` (dari SRS v1.0.0); `FR-007*` |
+| **Could** | `CR-CAND-01` (QRIS dinamis) dan `CR-CAND-02` (cetak struk Bluetooth), setelah disetujui lewat *change control* |
+| **Won’t (semester ini)** | Perangkat EDC fisik; jurnal umum akuntansi; pengelolaan kampanye |
 
-### 1.4 Definisi dan Singkatan
+> **Kebutuhan yang mengubah proses:** Kebutuhan yang menambah, menghapus, atau mengubah urutan, pelaksana, atau aturan keputusan sebuah task tidak dimasukkan sebagai kebutuhan; dicatat sebagai kandidat *change request* di 5.4.
+
+---
+
+## 2. References (Referensi)
+
+| No. | Rujukan | Keterangan |
+| :--- | :--- | :--- |
+| **1** | SRS Subsistem Penerimaan Donasi Luring BMTZ, ID BMTZ-SRS-OFFLINE-001, versi 1.0.0, 4 November 2026 | Sumber utama penggabungan |
+| **2** | Dokumen Kebutuhan Fungsional Subsistem Penerimaan Donasi Luring BMTZ (`FR-001` sampai `FR-014`) | Sumber penomoran dan rumusan FR |
+| **3** | ISO/IEC/IEEE 29148:2018, *Systems and software engineering, Life cycle processes, Requirements engineering* | Kerangka isi SRS (pemetaan di 5.5) |
+| **4** | ISO/IEC 25010:2023, *Systems and software Quality Requirements and Evaluation (SQuaRE)* | Acuan atribut kualitas (3.3, 3.4, 3.8) |
+| **5** | Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi | Kepatuhan 3.7 |
+| **6** | Workbook Proyek Kelompok 6, Penerimaan Donasi Luring, STMIK Tazkia, Gasal 2026/2027 | Struktur dan aturan proyek |
+| **7** | BPMN 2.0.2 Specification, Object Management Group (OMG) | Notasi proses *as-is* (5.7) |
+| **8** | Kontrak API Donasi dan Akun Donatur | `[TBD]` Belum tersedia (`DEP-01`, Minggu 5) |
+| **9** | Hasil walkthrough PIC BMTZ dan wawancara Minggu 2 | `[TBD]` Belum tersedia (`OI-01` sampai `OI-04`) |
+
+---
+
+## 3. Specific requirements (Persyaratan Spesifik)
+Status tiap butir mengikuti label pada Informasi Dokumen: `[BASELINE]`, `[USULAN]`, atau `[TBD]`.
+
+### 3.1 External interfaces (Antarmuka Eksternal)
+
+#### 3.1.1 Antarmuka pengguna
+Aplikasi berupa web progresif (PWA) responsif yang dipakai pada ponsel, tablet, dan laptop. Layar utama per peran:
+
+| Peran | Layar utama | Isi |
+| :--- | :--- | :--- |
+| **Petugas Booth** | Form donasi offline; dashboard antrean sinkronisasi; buka dan tutup sesi booth; pengajuan handover | Nominal, metode pembayaran, data donatur opsional, status jaringan, antrean lokal |
+| **Koordinator Lapangan** | Berita acara serah terima kas; ringkasan acara; laporan penutupan | Total kas sistem, kas fisik, selisih, PIN konfirmasi |
+| **Staf Keuangan Pusat** | Berita acara serah terima dari koordinator; laporan penutupan; audit selisih | Total kas, selisih, jejak audit |
+| **System Administrator** | Portal admin: penugasan booth, konfigurasi API key, monitoring error log sinkronisasi | Belum ada FR (lihat `OI-05`) |
+
+##### 3.1.1.1 Wireframe layar konseptual
+Wireframe berikut adalah usulan tata letak dengan data fiktif dan belum disetujui PIC.
+
+**Layar 1. Form Donasi Offline (Petugas Booth, PWA)**
+
+```text
++--------------------------------------------------+
+| [=] Baitulmal Tazkia Luring     [ANTREAN LOKAL: 3]|
++--------------------------------------------------+
+| Sesi: Halal Fair - Booth 02 | Petugas: Ahmad R.  |
++--------------------------------------------------+
+| FORM PENCATATAN DONASI LURING                    |
+|                                                  |
+| Nominal Donasi (Rp)*                             |
+| [ Rp 100.000 ]                                   |
+| Pilihan cepat: [50k] [100k] [200k] [500k]        |
+|                                                  |
+| Metode Pembayaran*                               |
+| (o) TUNAI   ( ) QRIS   ( ) EDC / KARTU           |
+|                                                  |
+| Data Donatur (opsional, minimisasi data PDP)     |
+| Nama Donatur                                     |
+| [ Hamba Allah ]                                  |
+| No. WhatsApp / HP (untuk e-receipt)              |
+| [ 081234567890 ]                                 |
+| Program Peruntukan                               |
+| [ Infaq Ummat / Pendidikan / Disaster ]          |
+|                                                  |
+| STATUS JARINGAN: [MERAH - TERPUTUS, DISIMPAN     |
+|                   LOKAL]                         |
+|                                                  |
+| [ BATAL ]              [ SIMPAN DONASI (Enter) ] |
++--------------------------------------------------+
+```
+
+| Elemen | Jenis | Perilaku |
+| :--- | :--- | :--- |
+| **Bar atas** | Penanda | Menampilkan nama aplikasi dan jumlah antrean lokal secara persisten (`NFR-USE-02`) |
+| **Sesi dan petugas** | Teks | Menampilkan sesi booth aktif dan petugas; donasi hanya dapat disimpan bila ada sesi aktif (`FR-005`) |
+| **Nominal Donasi** | Kolom angka | Wajib; minimal Rp 1.000 dan maksimal Rp 100.000.000 (`FR-003`) |
+| **Pilihan cepat** | Tombol | Mengisi nominal 50.000, 100.000, 200.000, atau 500.000 |
+| **Metode Pembayaran** | Pilihan | Tunai, QRIS, atau EDC/Kartu; QRIS dan EDC memunculkan kolom ID referensi eksternal wajib (`FR-004`) |
+| **Nama Donatur** | Kolom teks | Opsional; bila kosong disimpan sebagai `Hamba Allah` |
+| **No. WhatsApp / HP** | Kolom teks | Opsional; format divalidasi (`FR-003`); bila terisi, *e-receipt* diterbitkan setelah sinkron (`FR-012`) |
+| **Program Peruntukan** | Pilihan | Memilih program tujuan donasi (lihat `OI-06`) |
+| **Status Jaringan** | Penanda | Online atau offline; saat offline data disimpan lokal |
+| **Batal, Simpan Donasi** | Tombol | Simpan memvalidasi masukan lalu menulis ke IndexedDB dengan status `PENDING` (`FR-001`) |
+
+**Layar 2. Dashboard Antrean Sinkronisasi**
+
+```text
++--------------------------------------------------+
+| < Kembali      STATUS ANTREAN SINKRONISASI PUSAT |
++--------------------------------------------------+
+| Status Jaringan: [HIJAU - TERHUBUNG INTERNET]    |
+| Antrean Tertunda: 2 Transaksi                    |
+|                                                  |
+| [1] ID: 0192ab3c-4d5e (Rp 100.000 - Tunai)       |
+|     Waktu: 04/11/2026 10:15 | Status: [PENDING]  |
+| [2] ID: 0192ab3c-9f8e (Rp 50.000 - QRIS)         |
+|     Waktu: 04/11/2026 10:18 | Status: [FAILED -  |
+|     RETRY]                                       |
+|                                                  |
+| [ SINKRONKAN SEKARANG ]                          |
++--------------------------------------------------+
+```
+
+| Elemen | Jenis | Perilaku |
+| :--- | :--- | :--- |
+| **Status Jaringan** | Penanda | Online atau offline (`FR-007`) |
+| **Antrean Tertunda** | Penghitung | Jumlah transaksi berstatus `PENDING` atau `FAILED` |
+| **Daftar antrean** | Daftar | ID transaksi, nominal, metode, waktu, status |
+| **Sinkronkan Sekarang** | Tombol | Memicu sinkronisasi manual (`FR-007`) |
+
+**Layar 3. Berita Acara Serah Terima Kas (Handover Berjenjang)**
+
+```text
++--------------------------------------------------+
+| SERAH TERIMA KAS BOOTH (BERITA ACARA DIGITAL)    |
++--------------------------------------------------+
+| Penyerah (Petugas) : Ahmad Relawan               |
+| Penerima (Koord)   : Budi Koordinator            |
+| Sesi Booth         : Booth 02 - Sesi Pagi        |
+|                                                  |
+| Ringkasan Log Sistem:                            |
+| - Total Kas Tunai Sistem (15 Tx) : Rp 1.500.000  |
+|                                                  |
+| Verifikasi Fisik Uang Tunai:                     |
+| Nominal Fisik Diterima (Rp)*                     |
+| [ Rp 1.500.000 ]                                 |
+|                                                  |
+| Status Selisih Fisik vs Sistem : Rp 0 (SESUAI)   |
+| Catatan Selisih (wajib bila ada selisih)         |
+| [ Tidak ada selisih ]                            |
+|                                                  |
+| PIN Konfirmasi Penerima (Koordinator)*           |
+| [ **** ]                                         |
+|                                                  |
+| [ PROSES DAN TANDATANGANI SERAH TERIMA DIGITAL ] |
++--------------------------------------------------+
+```
+
+| Elemen | Jenis | Perilaku |
+| :--- | :--- | :--- |
+| **Penyerah, Penerima, Sesi** | Teks | Terisi otomatis dari sesi dan akun (`FR-010`) |
+| **Total Kas Tunai Sistem** | Teks | Jumlah donasi `CASH` pada sesi menurut sistem (`FR-011`) |
+| **Nominal Fisik Diterima** | Kolom angka | Wajib; tidak boleh negatif |
+| **Status Selisih** | Penanda | Selisih = kas fisik dikurangi kas sistem; nol berarti sesuai (`FR-011`) |
+| **Catatan Selisih** | Kolom teks | Wajib bila selisih tidak nol |
+| **PIN Konfirmasi Penerima** | Kolom tersembunyi | Wajib; disimpan sebagai hash |
+| **Proses dan Tandatangani** | Tombol | Menyimpan berita acara dan mengunci sesi (`FR-010`) |
+
+##### 3.1.1.2 Kamus data formulir `[USULAN]`
+Panjang, rentang, dan format diambil dari kamus data di 3.5 dan dari `FR-003` serta `FR-004`. Pesan galat selain contoh pada `NFR-USE-03` adalah usulan. Bagian ini mendeskripsikan masukan pengguna, bukan skema basis data.
+
+| Formulir | Field | Tipe data | Rentang / panjang | Wajib | Format dan validasi | Pesan galat |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Donasi** | Nominal | Bilangan (rupiah) | 1.000 sampai 100.000.000 | Ya | Hanya angka | Nominal minimum donasi adalah Rp 1.000 |
+| **Donasi** | Metode pembayaran | Pilihan | `CASH`, `QRIS`, `CARD_EDC` | Ya | Salah satu pilihan | Pilih metode pembayaran |
+| **Donasi** | ID referensi eksternal | Teks | Maksimal 100 karakter | Bila QRIS atau EDC | Tidak kosong | ID referensi wajib diisi untuk QRIS atau kartu |
+| **Donasi** | Nama donatur | Teks | Maksimal 150 karakter | Tidak | Default `Hamba Allah`; sanitasi HTML | - |
+| **Donasi** | No. WhatsApp / HP | Teks | Maksimal 30 karakter | Tidak | Format E.164, contoh `+6281234567890` | Format nomor kontak tidak valid |
+| **Donasi** | Program peruntukan | Pilihan | Daftar program BMTZ | Tidak (`TBD`) | Salah satu pilihan | - |
+| **Sesi booth** | Nama booth | Teks | Maksimal 100 karakter | Ya | Tidak kosong | Nama booth wajib diisi |
+| **Serah terima** | Nominal fisik diterima | Bilangan (rupiah) | Minimal 0 | Ya | Hanya angka | Nominal fisik wajib diisi |
+| **Serah terima** | Catatan selisih | Teks | Bebas | Bila selisih tidak nol | Tidak kosong | Catatan selisih wajib diisi |
+| **Serah terima** | PIN konfirmasi | Teks tersembunyi | `TBD` | Ya | Disimpan sebagai hash | PIN tidak sesuai |
+
+#### 3.1.2 Antarmuka perangkat keras
+- Tidak ada perangkat keras khusus yang dikembangkan proyek ini.
+- **Perangkat client:** Ponsel (Android atau iOS), tablet, atau laptop petugas booth dengan peramban modern (Google Chrome versi 100 atau lebih baru, Safari versi 15 atau lebih baru) dan penyimpanan lokal IndexedDB minimal 50 MB (`ASM-01`).
+- Transaksi kartu dicatat manual dari perangkat EDC fisik yang berada di luar lingkup proyek.
+- **Server backend:** Lingkungan terkontainerisasi dengan PostgreSQL 15 atau lebih baru (`DC-05`).
+
+#### 3.1.3 Antarmuka perangkat lunak (antarsubsistem)
+Kontrak rinci (jalur, parameter, kode status, contoh response) ditetapkan di dokumen OpenAPI dan tidak disalin ke SRS.
+
+| ID | Sistem terhubung | Arah | Data | Format | Timeout | Mekanisme retry | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **IF-01** | Subsistem Donatur Pusat | Keluar | Identitas dan histori donatur pusat | JSON / REST API | 3000 ms | Exponential backoff (3 kali) | `[BASELINE]`; kontrak menunggu `DEP-01` |
+| **IF-02** | Artivisi QRIS Engine | Masuk dan keluar | Kanal QRIS, status transaksi QRIS | JSON / Webhook | 5000 ms | Auto callback handler | `[BASELINE]`; QRIS statis atau dinamis belum pasti (`OI-04`) |
+| **IF-03** | Subsistem Relawan dan Operasional Acara | Masuk | Penugasan petugas dan sesi booth | JSON / REST API | 2000 ms | Cache lokal 24 jam | `[BASELINE]` |
+| **IF-04** | Subsistem Rekonsiliasi dan Settlement | Keluar | Sumber data audit setoran tunai dan QRIS | JSON Batch API | 10000 ms | Manual retry log | `[BASELINE]` |
+| **IF-05** | Notification Gateway (WhatsApp) | Keluar | Permintaan pengiriman *e-receipt* (`FR-012`) | JSON / REST API | `[TBD]` | `[TBD]` | `[USULAN]`; tidak ada pada SRS v1.0.0 (lihat `OI-07`) |
+
+#### 3.1.4 Antarmuka komunikasi
+Seluruh komunikasi klien-server dan antarsubsistem memakai HTTPS dengan TLS 1.3. Format pertukaran data API adalah JSON; notifikasi QRIS dari Artivisi memakai webhook.
+
+---
+
+### 3.2 Functions (Persyaratan Fungsional)
+
+#### 3.2.1 Model use case
+
+```mermaid
+flowchart LR
+    Sistem["Sistem"]
+    NotifGW["Notification Gateway"]
+    Petugas["Petugas Booth"]
+    Koord["Koordinator Lapangan"]
+    Keu["Staf Keuangan Pusat"]
+
+    subgraph SystemBoundary["Subsistem Penerimaan Donasi Luring"]
+        UC01(["UC-01 Membuka dan menutup sesi booth"])
+        UC02(["UC-02 Mencatat donasi luring"])
+        UC03(["UC-03 Memantau antrean dan sinkron manual"])
+        UC04(["UC-04 Menyinkronkan antrean otomatis"])
+        UC05(["UC-05 Menolak duplikasi (idempotensi)"])
+        UC06(["UC-06 Serah terima kas petugas ke koordinator"])
+        UC07(["UC-07 Serah terima kas koordinator ke keuangan"])
+        UC08(["UC-08 Menerbitkan e-receipt"])
+        UC09(["UC-09 Melihat laporan penutupan"])
+        UC10(["UC-10 Mengenkripsi dan membersihkan data lokal"])
+    end
+
+    Sistem --- UC04
+    Sistem --- UC08
+    NotifGW --- UC08
+
+    Petugas --- UC01
+    Petugas --- UC02
+    Petugas --- UC03
+    Petugas --- UC06
+
+    Koord --- UC06
+    Koord --- UC07
+    Koord --- UC09
+
+    Keu --- UC07
+    Keu --- UC09
+
+    UC04 -. "<<include>>" .-> UC05
+    UC04 -. "<<include>>" .-> UC10
+    UC02 -. "<<include>>" .-> UC10
+    UC08 -. "<<extend>>" .-> UC04
+```
+*Gambar 3.1. Use case diagram*
+
+| ID | Use case | Aktor | FR | Task |
+| :--- | :--- | :--- | :--- | :--- |
+| **UC-01** | Membuka dan menutup sesi booth | Petugas Booth | FR-005 | T-01 |
+| **UC-02** | Mencatat donasi luring | Petugas Booth | FR-001, FR-002, FR-003, FR-004 | T-01, T-02 |
+| **UC-03** | Memantau antrean dan sinkron manual | Petugas Booth | FR-007 | T-07 |
+| **UC-04** | Menyinkronkan antrean otomatis | Sistem | FR-006, FR-008 | T-07 |
+| **UC-05** | Menolak duplikasi (idempotensi) | Sistem | FR-009 | T-07 |
+| **UC-06** | Serah terima kas petugas ke koordinator | Petugas Booth, Koordinator Lapangan | FR-010, FR-011 | T-03, T-04 |
+| **UC-07** | Serah terima kas koordinator ke keuangan | Koordinator Lapangan, Staf Keuangan Pusat | FR-010, FR-011 | T-05, T-06 |
+| **UC-08** | Menerbitkan *e-receipt* | Sistem, Notification Gateway | FR-012 | Baru (tanpa padanan *as-is*) |
+| **UC-09** | Melihat laporan penutupan | Koordinator Lapangan, Staf Keuangan Pusat | FR-013 | T-04, T-07 |
+| **UC-10** | Mengenkripsi dan membersihkan data lokal | Sistem | FR-014 | Tidak ada (kebutuhan PDP) |
+
+> Aktor pada `UC-09` adalah usulan penyusun karena SRS v1.0.0 hanya menyebut “Admin Booth” pada user story `FR-006` (lihat `OI-09`).
+
+#### 3.2.2 Kebutuhan fungsional per modul
+Penomoran FR mengikuti dokumen Kebutuhan Fungsional. Setiap FR memuat atribut, *acceptance criteria* dalam format *Given-When-Then*, dan, bila perlu, skenario uji ringkas. *Acceptance criteria* yang berasal dari SRS v1.0.0 ditandai `[BASELINE]`; yang disusun saat penggabungan ditandai `[USULAN]`.
+
+##### Modul M1: Sesi booth
+
+**FR-005 Pengelolaan sesi booth**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-005`); entitas `booth_sessions` pada SRS v1.0.0 |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem mengelola sesi booth (buka dan tutup sesi) serta mengaitkan setiap donasi dengan sesi booth yang aktif |
+| **Use case / Task** | UC-01 / T-01 |
+| **Entitas** | `booth_sessions` |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** petugas sudah login dan memiliki penugasan booth, **When** petugas membuka sesi “Booth 02 - Halal Fair”, **Then** sistem membuat sesi berstatus `OPEN` dengan waktu buka terisi.
+- **Given** tidak ada sesi berstatus `OPEN` pada perangkat, **When** petugas menyimpan donasi, **Then** sistem menolak dan meminta petugas membuka sesi terlebih dahulu.
+- **Given** sesi `OPEN`, **When** petugas menyimpan donasi, **Then** donasi tersimpan dengan `booth_session_id` sesi tersebut.
+- **Given** sesi `OPEN`, **When** petugas menutup sesi, **Then** status menjadi `CLOSED` dan waktu tutup tidak lebih awal dari waktu buka.
+
+##### Modul M2: Pencatatan donasi luring
+
+**FR-001 Pencatatan donasi saat perangkat luring**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-001`); dokumen FR (`FR-001`) |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem mencatat transaksi donasi saat perangkat dalam kondisi luring dan menyimpannya di penyimpanan lokal dengan status `PENDING` |
+| **Use case / Task** | UC-02 / T-02 |
+| **Tujuan bisnis** | BG-01, BG-04 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** perangkat tidak terhubung internet, **When** petugas menekan “Simpan Donasi”, **Then** data tersimpan di IndexedDB lokal dengan UUID v7 dan status `PENDING`.
+- `[USULAN]` **Given** perangkat offline dan sesi `OPEN`, **When** donasi disimpan, **Then** penyimpanan selesai dalam kurang dari 100 ms (`NFR-PER-01`) dan penghitung antrean lokal pada bar atas bertambah satu.
+
+**FR-002 Form pencatatan donasi**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-002`); Layar 1 pada SRS v1.0.0 |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem menyediakan form pencatatan donasi berisi nominal, metode pembayaran (tunai, QRIS, EDC/kartu), data donatur opsional (nama dan nomor WhatsApp), dan program peruntukan |
+| **Use case / Task** | UC-02 / T-02 |
+| **Layar** | Layar 1 (3.1.1.1) |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** petugas membuka form donasi, **When** layar tampil, **Then** form memuat kolom nominal, pilihan metode (tunai, QRIS, EDC/kartu), nama donatur, nomor WhatsApp, dan program peruntukan.
+- **Given** nominal Rp 100.000 dengan metode tunai tanpa data donatur, **When** petugas menyimpan, **Then** donasi tersimpan tanpa kolom wajib lain dan nama donatur terisi “Hamba Allah”.
+- **Given** petugas mengetuk pilihan cepat “100k”, **When** kolom nominal dibaca, **Then** nilainya 100.000.
+
+**FR-003 Validasi input donasi**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-003`); kamus data `donations` |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem memvalidasi input donasi: nominal minimal Rp 1.000 dan maksimal Rp 100.000.000, serta format nomor kontak donatur |
+| **Use case / Task** | UC-02 / T-02 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** nominal Rp 999, **When** petugas menyimpan, **Then** sistem menolak dengan pesan “Nominal minimum donasi adalah Rp 1.000” dan tidak menyimpan data (`NFR-USE-03`).
+- `[USULAN]` **Given** nominal Rp 100.000.001, **When** petugas menyimpan, **Then** sistem menolak karena melebihi batas maksimal.
+- `[USULAN]` **Given** nomor kontak yang tidak sesuai format E.164, **When** petugas menyimpan, **Then** sistem menolak dengan pesan format nomor tidak valid.
+
+*Skenario uji ringkas `[USULAN]`*
+
+| Teknik | Skenario | Hasil diharapkan |
+| :--- | :--- | :--- |
+| **Batas (Boundary)** | Nominal Rp 999 | Ditolak |
+| **Batas (Boundary)** | Nominal Rp 1.000 | Diterima |
+| **Batas (Boundary)** | Nominal Rp 100.000.000 | Diterima |
+| **Batas (Boundary)** | Nominal Rp 100.000.001 | Ditolak |
+| **Benar (Right)** | Kontak +6281234567890 | Diterima |
+
+**FR-004 ID referensi eksternal untuk QRIS dan EDC**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-004`); kamus data `donations` (`external_reference`) |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem mewajibkan ID referensi eksternal untuk transaksi dengan metode QRIS atau EDC/kartu |
+| **Use case / Task** | UC-02 / T-01 |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** metode QRIS tanpa ID referensi, **When** petugas menyimpan, **Then** sistem menolak dan meminta ID referensi.
+- **Given** metode EDC/kartu dengan ID referensi “REF-0001” (fiktif), **When** petugas menyimpan, **Then** donasi tersimpan dengan `external_reference` tersebut.
+- **Given** metode tunai tanpa ID referensi, **When** petugas menyimpan, **Then** donasi tersimpan.
+
+##### Modul M3: Sinkronisasi dan antrean
+
+Alur sinkronisasi, penolakan duplikasi, dan *e-receipt*:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Petugas as Petugas Booth (PWA)
+    participant IDB as IndexedDB lokal
+    participant Backend as Backend Luring
+    participant Notif as Notification Gateway
+
+    Petugas->>IDB: Simpan donasi (UUID v7, idempotency key, status PENDING)
+    Note over Petugas,Backend: Jaringan pulih
+    Petugas->>Backend: Kirim donasi (idempotency key)
+    alt Key belum terdaftar
+        Backend->>Backend: Validasi dan simpan ke DB pusat
+        Backend-->>Petugas: Sukses
+        Petugas->>IDB: Ubah status menjadi SYNCED lalu hapus data donatur lokal
+        opt Nomor WhatsApp terisi
+            Backend->>Notif: Minta kirim e-receipt
+        end
+    else Key sudah terdaftar
+        Backend-->>Petugas: 200 OK, data transaksi awal
+    else Pengiriman gagal
+        Petugas->>IDB: Kembalikan status ke PENDING untuk dicoba ulang
+    end
+```
+*Gambar 3.2. Sekuens sinkronisasi*
+
+**FR-006 Sinkronisasi otomatis antrean luring**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-002`); dokumen FR (`FR-006`) |
+| **Aktor** | Sistem (background sync) |
+| **Deskripsi** | Sistem menyinkronkan antrean donasi luring ke server pusat secara otomatis saat koneksi internet pulih |
+| **Use case / Task** | UC-04 / T-07 |
+| **Tujuan bisnis** | BG-01 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** antrean luring lebih dari 0 dan jaringan pulih, **When** background sync berjalan, **Then** data terkirim ke backend dan status lokal berubah menjadi `SYNCED`.
+
+**FR-007 Status jaringan, antrean sinkronisasi, dan sinkronisasi manual**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Should* |
+| **Sumber** | Dokumen FR (`FR-007`); Layar 2 pada SRS v1.0.0 |
+| **Aktor** | Petugas Booth |
+| **Deskripsi** | Sistem menampilkan status jaringan dan daftar antrean sinkronisasi, serta menyediakan fitur sinkronisasi manual |
+| **Use case / Task** | UC-03 / T-07 |
+| **Layar** | Layar 2 (3.1.1.1) |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** ada dua transaksi tertunda, **When** petugas membuka dashboard antrean, **Then** layar menampilkan status jaringan, jumlah antrean 2, serta ID, nominal, metode, waktu, dan status tiap transaksi.
+- **Given** jaringan terhubung dan antrean tidak kosong, **When** petugas menekan “Sinkronkan Sekarang”, **Then** sistem segera memulai sinkronisasi.
+- **Given** perangkat offline, **When** petugas menekan “Sinkronkan Sekarang”, **Then** sistem memberi tahu bahwa jaringan terputus dan data tetap di antrean.
+
+**FR-008 Retry sinkronisasi yang gagal**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-008`); butir 3.6.3 (Reliability dan Zero Loss) pada SRS v1.0.0 |
+| **Aktor** | Sistem (background sync) |
+| **Deskripsi** | Sistem mengulang pengiriman data yang gagal tersinkron dan mengembalikan statusnya ke `PENDING` tanpa merusak data lokal |
+| **Use case / Task** | UC-04 / T-07 |
+| **Tujuan bisnis** | BG-01 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** sinkronisasi terputus di tengah proses, **When** proses berhenti, **Then** data lokal tidak rusak dan statusnya kembali `PENDING` untuk dicoba ulang.
+- `[USULAN]` **Given** transaksi dicoba ulang, **When** dikirim kembali, **Then** pengiriman memakai *idempotency key* yang sama dengan percobaan sebelumnya.
+
+**FR-009 Penolakan duplikasi (idempotency)**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-003`); dokumen FR (`FR-009`) |
+| **Aktor** | Sistem (backend) |
+| **Deskripsi** | Sistem menolak duplikasi data donasi akibat pengiriman ulang |
+| **Use case / Task** | UC-05 / T-07 |
+| **Tujuan bisnis** | BG-02 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** backend menerima payload dengan `idempotency_key` yang sudah terdaftar, **When** diproses, **Then** backend mengembalikan HTTP 200 dengan data transaksi awal tanpa membuat data baru.
+
+*Skenario uji ringkas `[USULAN]`*
+
+| Teknik | Skenario | Hasil diharapkan |
+| :--- | :--- | :--- |
+| **Benar (Right)** | Payload dengan key baru dikirim | Data tersimpan satu kali |
+| **Silang (Cross-check)** | Payload yang sama dikirim dua kali | Satu record; respons kedua 200 dengan data awal |
+| **Kebalikan (Inverse)** | Data tersimpan lalu dibaca lewat laporan | Isi sama dengan yang dikirim |
+
+##### Modul M4: Serah terima kas berjenjang
+
+**FR-010 Serah terima kas berjenjang**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-004`); dokumen FR (`FR-010`) |
+| **Aktor** | Petugas Booth, Koordinator Lapangan, Staf Keuangan Pusat |
+| **Deskripsi** | Sistem mencatat serah terima kas secara berjenjang dari petugas booth ke koordinator lapangan, lalu ke bagian keuangan pusat |
+| **Use case / Task** | UC-06, UC-07 / T-03, T-05, T-06 |
+| **Layar** | Layar 3 (3.1.1.1) |
+| **Entitas** | `cash_handovers` |
+| **Tujuan bisnis** | BG-03 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** sesi booth ditutup, **When** Koordinator memasukkan nominal kas fisik dan PIN otentikasi, **Then** sistem menghitung selisih kas fisik terhadap sistem dan mengunci sesi.
+- `[USULAN]` **Given** berita acara tahap `OFFICER_TO_COORD` telah disetujui, **When** koordinator menyerahkan kas ke keuangan, **Then** sistem membuat berita acara tahap `COORD_TO_FINANCE` dengan koordinator sebagai penyerah dan staf keuangan sebagai penerima.
+- `[USULAN]` **Given** PIN penerima salah, **When** penerima menekan “Proses dan Tandatangani”, **Then** sistem menolak dan berita acara tidak tersimpan.
+
+**FR-011 Selisih kas dan jejak audit**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-004`, kamus data `cash_handovers`); dokumen FR (`FR-011`) |
+| **Aktor** | Koordinator Lapangan, Staf Keuangan Pusat |
+| **Deskripsi** | Sistem menghitung selisih antara kas fisik dan kas menurut sistem, mewajibkan catatan alasan bila ada selisih, dan menyimpannya sebagai jejak audit |
+| **Use case / Task** | UC-06, UC-07 / T-04, T-06 |
+| **Tujuan bisnis** | BG-03 |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** kas sistem Rp 1.500.000 dan kas fisik Rp 1.500.000, **When** penerima menyimpan berita acara, **Then** selisih Rp 0 dan catatan selisih tidak wajib.
+- **Given** kas sistem Rp 1.500.000 dan kas fisik Rp 1.450.000, **When** penerima menyimpan tanpa catatan, **Then** sistem menolak karena catatan selisih wajib diisi.
+- **Given** selisih tidak nol dan catatan terisi, **When** berita acara disimpan, **Then** selisih dan alasannya tersimpan sebagai jejak audit pada `cash_handovers`.
+
+*Skenario uji ringkas `[USULAN]`*
+
+| Teknik | Skenario | Hasil diharapkan |
+| :--- | :--- | :--- |
+| **Batas (Boundary)** | Fisik sama dengan sistem | Selisih 0; tanpa catatan diterima |
+| **Batas (Boundary)** | Fisik kurang Rp 1 dari sistem | Selisih tidak nol; catatan wajib |
+| **Silang (Cross-check)** | Total kas sistem dibandingkan jumlah donasi `CASH` pada sesi | Sama |
+
+##### Modul M5: Bukti donasi dan laporan penutupan
+
+**FR-012 Bukti donasi elektronik (e-receipt)**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Should |
+| **Sumber** | SRS v1.0.0 (`FR-005`); dokumen FR (`FR-012`) |
+| **Aktor** | Sistem; Notification Gateway |
+| **Deskripsi** | Sistem menerbitkan bukti donasi elektronik melalui WhatsApp apabila nomor kontak donatur terisi |
+| **Use case / Task** | UC-08 / baru (tanpa padanan *as-is*) |
+| **Antarmuka** | `IF-05` `[USULAN]` |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** transaksi berstatus `SYNCED` dan nomor WhatsApp terisi, **When** sinkronisasi selesai, **Then** sistem memanggil API Notification Gateway untuk mengirim *e-receipt*.
+- `[USULAN]` **Given** transaksi berstatus `SYNCED` tanpa nomor kontak, **When** sinkronisasi selesai, **Then** sistem tidak memanggil Notification Gateway.
+
+**FR-013 Laporan penutupan booth**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must |
+| **Sumber** | SRS v1.0.0 (`FR-006`); dokumen FR (`FR-013`) |
+| **Aktor** | Koordinator Lapangan, Staf Keuangan Pusat |
+| **Deskripsi** | Sistem menyajikan laporan penutupan booth per sesi kasir dan per acara, berisi total tunai, QRIS, EDC, selisih, dan rincian transaksi |
+| **Use case / Task** | UC-09 / T-04, T-07 |
+| **Tujuan bisnis** | BG-05 |
+
+*Acceptance criteria*
+- `[BASELINE]` **Given** sesi booth ditutup, **When** laporan dibuka, **Then** sistem menampilkan total tunai, QRIS, EDC, total selisih, dan rincian transaksi.
+- `[USULAN]` **Given** beberapa sesi pada satu acara, **When** laporan per acara dibuka, **Then** sistem menampilkan total gabungan seluruh sesi acara tersebut (lihat `OI-08`).
+
+##### Modul M6: Keamanan data lokal
+
+**FR-014 Enkripsi dan penghapusan data donatur lokal**
+
+| Atribut | Isi |
+| :--- | :--- |
+| **Prioritas** | Must* |
+| **Sumber** | Dokumen FR (`FR-014`); butir 2.5 dan 3.6.1 pada SRS v1.0.0 |
+| **Aktor** | Sistem (client) |
+| **Deskripsi** | Sistem mengenkripsi data donatur di penyimpanan lokal dan menghapusnya otomatis setelah transaksi berstatus `SYNCED` |
+| **Use case / Task** | UC-10 / tidak ada |
+| **Standar** | `STD-01` (UU PDP) |
+
+*Acceptance criteria `[USULAN]`*
+- **Given** petugas menyimpan donasi dengan nama dan nomor kontak, **When** data ditulis ke IndexedDB, **Then** field data donatur tersimpan terenkripsi AES-256-GCM.
+- **Given** transaksi berubah menjadi `SYNCED`, **When** sinkronisasi selesai, **Then** data pribadi donatur pada penyimpanan lokal dihapus.
+- **Given** transaksi masih `PENDING` atau `FAILED`, **When** pembersihan lokal berjalan, **Then** data donatur tidak dihapus.
+
+---
+
+### 3.3 Usability requirements (Persyaratan Kegunaan)
+
+| ID | Kebutuhan | Ukuran | Status |
+| :--- | :--- | :--- | :--- |
+| **NFR-USE-01** | **Kecepatan input:** pencatatan donasi tunai tanpa data donatur selesai dengan cepat | Maksimal 3 ketukan dan kurang dari 5 detik (`BG-04`) | `[BASELINE]` |
+| **NFR-USE-02** | **Status jaringan:** indikator koneksi (online atau offline) dan jumlah antrean lokal yang belum tersinkron tampil persisten di bar atas aplikasi | Tampil pada seluruh layar petugas | `[BASELINE]` |
+| **NFR-USE-03** | **Pesan galat kontekstual:** form menampilkan pesan validasi yang jelas | Contoh: “Nominal minimum donasi adalah Rp 1.000” | `[BASELINE]` |
+
+### 3.4 Performance requirements (Persyaratan Kinerja)
+
+| ID | Kebutuhan | Ukuran | Status |
+| :--- | :--- | :--- | :--- |
+| **NFR-PER-01** | **Kecepatan tulis lokal:** waktu simpan transaksi donasi ke IndexedDB client | Kurang dari 100 ms | `[BASELINE]` |
+| **NFR-PER-02** | **Kapasitas penyimpanan luring:** penyimpanan lokal browser | Minimal 5.000 transaksi luring tanpa crash | `[BASELINE]` |
+| **NFR-PER-03** | **Throughput sinkronisasi batch:** backend memproses sinkronisasi massal serentak | 100 transaksi per detik | `[BASELINE]` |
+| **NFR-PER-04** | **Latensi API:** respons backend untuk transaksi tunggal | Kurang dari 500 ms pada persentil 95 (P95) | `[BASELINE]` |
+
+### 3.5 Logical database requirements (Persyaratan Basis Data Logis)
+Entitas utama dan relasinya ditunjukkan pada ERD berikut. Rujukan ke pengguna (petugas, koordinator, keuangan) mengacu ke data Subsistem Relawan lewat API dan digambarkan dengan garis putus-putus karena tidak boleh menjadi *foreign key* lintas database (lihat `OI-10`).
+
+```mermaid
+erDiagram
+    BOOTH_SESSIONS ||--o{ DONATIONS : "mencatat"
+    BOOTH_SESSIONS ||--o{ CASH_HANDOVERS : "diserahterimakan"
+    USER_RELAWAN ||..o{ BOOTH_SESSIONS : "assigned_officer_id (rujukan API)"
+    USER_RELAWAN ||..o{ CASH_HANDOVERS : "from_user_id dan to_user_id (rujukan API)"
+
+    BOOTH_SESSIONS {
+        uuid session_id PK
+        varchar booth_name
+        uuid assigned_officer_id
+        timestamptz opened_at
+        timestamptz closed_at
+        varchar session_status
+    }
+
+    DONATIONS {
+        uuid donation_id PK
+        uuid booth_session_id FK
+        decimal amount
+        varchar payment_method
+        varchar donor_name
+        varchar donor_contact
+        varchar external_reference
+        varchar sync_status
+        timestamptz recorded_at_client
+        timestamptz synced_at_server
+    }
+
+    CASH_HANDOVERS {
+        uuid handover_id PK
+        uuid booth_session_id FK
+        varchar handover_stage
+        uuid from_user_id
+        uuid to_user_id
+        decimal system_calculated_amount
+        decimal physical_cash_amount
+        decimal discrepancy_amount
+        text discrepancy_reason
+        varchar confirmation_pin_hash
+        timestamptz created_at
+    }
+
+    USER_RELAWAN {
+        uuid user_id PK
+    }
+```
+*Gambar 3.3. ERD logis*
+
+| Entitas | Isi utama | Memuat data pribadi | Masa simpan |
+| :--- | :--- | :--- | :--- |
+| **`donations`** | Nominal, metode, nama dan kontak donatur, referensi eksternal, status sinkronisasi | Ya (nama dan kontak donatur) | `[TBD]` |
+| **`booth_sessions`** | Nama booth, petugas, waktu buka dan tutup, status sesi | Tidak langsung | `[TBD]` |
+| **`cash_handovers`** | Tahap, penyerah, penerima, kas sistem, kas fisik, selisih, alasan, hash PIN | Tidak langsung | `[TBD]` |
+
+> **Aturan:** Setiap *primary key* dibuat di client sebagai UUID v7 (`DC-01`); tidak ada *foreign key* lintas subsistem (`DC-04`).
+
+#### 1. Entitas: `donations` (transaksi donasi luring)
+
+| Field | Tipe data | Constraint | Nullable | Validasi dan aturan bisnis | Deskripsi |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`donation_id`** | `UUID` | Primary key | Tidak | UUID v7 (time-ordered) | ID unik transaksi, dibuat di client luring |
+| **`booth_session_id`** | `UUID` | Foreign key | Tidak | Harus ada di `booth_sessions` | ID sesi booth tempat donasi dicatat |
+| **`amount`** | `DECIMAL(18,2)` | Kolom | Tidak | Minimal 1.000,00; maksimal 100.000.000,00 | Nominal donasi dalam rupiah |
+| **`payment_method`** | `VARCHAR(20)` | Enum | Tidak | `CASH`, `QRIS`, `CARD_EDC` | Metode pembayaran |
+| **`donor_name`** | `VARCHAR(150)` | Kolom | Ya | Default `Hamba Allah`; sanitasi HTML | Nama donatur |
+| **`donor_contact`** | `VARCHAR(30)` | Kolom | Ya | Format E.164, contoh `+6281234567890` | Nomor WhatsApp/HP untuk *e-receipt* |
+| **`external_reference`** | `VARCHAR(100)` | Index | Ya | Wajib bila `payment_method` `QRIS` atau `CARD_EDC` | ID referensi transaksi bank atau payment gateway |
+| **`sync_status`** | `VARCHAR(20)` | Enum | Tidak | `PENDING`, `SYNCED`, `CONFLICT`, `FAILED` | Status sinkronisasi ke server pusat |
+| **`recorded_at_client`** | `TIMESTAMPTZ` | Kolom | Tidak | Waktu lampau atau sekarang | Waktu transaksi dicatat di perangkat petugas |
+| **`synced_at_server`** | `TIMESTAMPTZ` | Kolom | Ya | Diisi oleh proses sinkronisasi backend | Waktu data masuk ke database pusat |
+
+#### 2. Entitas: `cash_handovers` (serah terima kas berjenjang)
+
+| Field | Tipe data | Constraint | Nullable | Validasi dan aturan bisnis | Deskripsi |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`handover_id`** | `UUID` | Primary key | Tidak | UUID v7 | ID unik berita acara serah terima |
+| **`booth_session_id`** | `UUID` | Foreign key | Tidak | Harus ada di `booth_sessions` | Sesi booth yang diserahterimakan |
+| **`handover_stage`** | `VARCHAR(30)` | Enum | Tidak | `OFFICER_TO_COORD`, `COORD_TO_FINANCE` | Tahap serah terima berjenjang |
+| **`from_user_id`** | `UUID` | Rujukan pengguna | Tidak | ID pengguna penyerah | Petugas atau koordinator penyerah |
+| **`to_user_id`** | `UUID` | Rujukan pengguna | Tidak | ID pengguna penerima | Koordinator atau keuangan penerima |
+| **`system_calculated_amount`** | `DECIMAL(18,2)` | Kolom | Tidak | Jumlah donasi `CASH` pada sesi | Total kas menurut log sistem |
+| **`physical_cash_amount`** | `DECIMAL(18,2)` | Kolom | Tidak | Minimal 0,00 | Total kas tunai fisik yang dihitung |
+| **`discrepancy_amount`** | `DECIMAL(18,2)` | Kolom | Tidak | `physical_cash_amount` dikurangi `system_calculated_amount` | Nilai selisih kas fisik terhadap sistem |
+| **`discrepancy_reason`** | `TEXT` | Kolom | Ya | Wajib bila `discrepancy_amount` tidak sama dengan 0 | Alasan atau catatan penjelas selisih |
+| **`confirmation_pin_hash`** | `VARCHAR(255)` | Kolom | Tidak | Hash PIN otentikasi penerima | Bukti otentikasi penerima |
+| **`created_at`** | `TIMESTAMPTZ` | Kolom | Tidak | Default `NOW()` | Waktu berita acara dibuat |
+
+#### 3. Entitas: `booth_sessions` (sesi operasional booth)
+
+| Field | Tipe data | Constraint | Nullable | Validasi dan aturan bisnis | Deskripsi |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`session_id`** | `UUID` | Primary key | Tidak | UUID v7 | ID unik sesi booth |
+| **`booth_name`** | `VARCHAR(100)` | Kolom | Tidak | Contoh: `Booth 01 - Halal Fair` | Nama lokasi atau booth |
+| **`assigned_officer_id`** | `UUID` | Rujukan pengguna | Tidak | ID pengguna petugas | Petugas operasional utama |
+| **`opened_at`** | `TIMESTAMPTZ` | Kolom | Tidak | Timestamp | Waktu pembukaan kasir atau booth |
+| **`closed_at`** | `TIMESTAMPTZ` | Kolom | Ya | Tidak lebih awal dari `opened_at` | Waktu penutupan sesi booth |
+| **`session_status`** | `VARCHAR(20)` | Enum | Tidak | `OPEN`, `CLOSED`, `RECONCILED` | Status siklus sesi booth |
+
+### 3.6 Design constraints (Batasan Desain)
+
+| ID | Batasan | Sumber |
+| :--- | :--- | :--- |
+| **DC-01** | **Pola offline-first:** client wajib membangkitkan UUID v7 sebagai primary key sebelum data dikirim ke server | SRS v1.0.0, 2.5 |
+| **DC-02** | Data pribadi donatur di IndexedDB lokal dienkripsi (AES-256-GCM) dan dihapus segera setelah status `SYNCED` | SRS v1.0.0, 2.5 |
+| **DC-03** | **Zero hardcoded secrets:** password, token, atau secret key tidak boleh tersimpan di repository Git | SRS v1.0.0, 2.5 |
+| **DC-04** | **API isolation:** akses ke subsistem lain hanya lewat HTTP REST API Contract; tidak ada foreign key lintas database | SRS v1.0.0, 1.2 dan 2.5 |
+| **DC-05** | Backend berjalan pada lingkungan terkontainerisasi (Node.js atau Java Spring Boot) dengan PostgreSQL 15 atau lebih baru; pilihan platform belum ditetapkan `[TBD]` | SRS v1.0.0, 2.4 |
+| **DC-06** | Client berupa Web/PWA dengan penyimpanan lokal IndexedDB | SRS v1.0.0, 1.2 |
+| **DC-07** | Setiap subsistem memiliki database dan deployment sendiri | SRS v1.0.0, 1.2 |
+
+### 3.7 Standards compliance (Kepatuhan pada Standar)
+
+| ID | Standar atau ketentuan | Dampak | Status |
+| :--- | :--- | :--- | :--- |
+| **STD-01** | Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi | Dasar `NFR-PDP-01` dan `FR-014`: minimisasi data, enkripsi lokal, penghapusan setelah sinkron | Berlaku |
+| **STD-02** | ISO/IEC/IEEE 29148:2018 | Struktur dan isi SRS (pemetaan di 5.5) | Berlaku |
+| **STD-03** | ISO/IEC 25010:2023 | Acuan atribut kualitas pada 3.3, 3.4, dan 3.8 | Berlaku |
+| **STD-04** | BPMN 2.0.2 (OMG) | Notasi model proses *as-is* (5.7) | Berlaku |
+
+### 3.8 Software system attributes (Atribut Sistem Perangkat Lunak)
+
+| ID | Atribut | Kebutuhan | Ukuran | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **NFR-PDP-01** | Privasi | Kontak donatur bersifat opsional; data lokal di IndexedDB dienkripsi dengan AES-256-GCM dan dibersihkan otomatis begitu transaksi `SYNCED` | Enkripsi AES-256-GCM; hapus saat `SYNCED` | `[BASELINE]` (SRS v1.0.0, 3.6.1) |
+| **NFR-SEC-01** | Keamanan | Seluruh API memakai HTTPS dengan TLS 1.3; password dan PIN di-hash memakai Argon2id atau BCrypt | TLS 1.3; BCrypt cost factor minimal 10 | `[BASELINE]` (SRS v1.0.0, 3.6.2) |
+| **NFR-REL-01** | Keandalan | Kegagalan koneksi saat sinkronisasi tidak merusak data lokal; sistem mengembalikan status ke `PENDING` untuk dicoba ulang | Tidak ada kehilangan data lokal (`BG-01`) | `[BASELINE]` (SRS v1.0.0, 3.6.3) |
+
+### 3.9 Supporting information (Informasi Pendukung)
+
+#### 3.9.1 Status transaksi dan sesi booth `[DRAF]`
+Diagram status berikut menggambarkan nilai `sync_status` pada `donations` dan `session_status` pada `booth_sessions`. Aturan perpindahan ke `CONFLICT` dan makna `RECONCILED` belum ditetapkan dan dibahas pada walkthrough (`OI-11`).
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING : Donasi disimpan di IndexedDB
+    PENDING --> SYNCED : Sinkronisasi berhasil
+    PENDING --> FAILED : Pengiriman gagal
+    FAILED --> PENDING : Percobaan ulang
+    PENDING --> CONFLICT : Konflik data (aturan TBD)
+    SYNCED --> [*]
+```
+*Gambar 3.4. Status sinkronisasi donasi (`sync_status`)*
+
+```mermaid
+stateDiagram-v2
+    [*] --> OPEN : Petugas membuka sesi
+    OPEN --> CLOSED : Petugas menutup sesi
+    CLOSED --> RECONCILED : Handover disetujui dan sesi dikunci
+    RECONCILED --> [*]
+```
+*Gambar 3.5. Status sesi booth (`session_status`)*
+
+| Status | Entitas | Arti | FR terkait |
+| :--- | :--- | :--- | :--- |
+| **`PENDING`** | `donations` | Tersimpan lokal, belum terkirim | FR-001, FR-008 |
+| **`SYNCED`** | `donations` | Sudah diterima server pusat | FR-006, FR-009 |
+| **`FAILED`** | `donations` | Pengiriman gagal, menunggu percobaan ulang | FR-008 |
+| **`CONFLICT`** | `donations` | Konflik data `[TBD]` | Belum ada |
+| **`OPEN`** | `booth_sessions` | Sesi aktif, menerima donasi | FR-005 |
+| **`CLOSED`** | `booth_sessions` | Sesi ditutup, menunggu serah terima | FR-005, FR-010 |
+| **`RECONCILED`** | `booth_sessions` | Kas sudah diserahterimakan dan dicocokkan `[TBD]` | FR-010, FR-011 |
+
+---
+
+## 4. Verification (Verifikasi)
+**Metode:** `T` = uji (*test*), `I` = inspeksi dokumen atau kode, `D` = demonstrasi bersama klien. Setiap baris terhubung ke RTM (5.3). Cara verifikasi di bawah adalah usulan penyusun; ID *test case* mengikuti SRS v1.0.0 dan sisanya `[TBD]`.
+
+| ID | Metode | Cara verifikasi |
+| :--- | :--- | :--- |
+| **FR-001, FR-002** | T, D | Uji penyimpanan donasi pada perangkat dalam mode pesawat (`TC-OFF-01`); demonstrasi form ke PIC |
+| **FR-003, FR-004** | T | Uji nilai batas nominal dan uji kewajiban ID referensi menurut metode pembayaran |
+| **FR-005** | T | Uji buka dan tutup sesi; uji penolakan donasi bila tidak ada sesi `OPEN` |
+| **FR-006, FR-008** | T | Uji integrasi sinkronisasi dengan simulasi jaringan pulih dan jaringan putus di tengah proses (`TC-SYNC-01`) |
+| **FR-007** | D | Demonstrasi dashboard antrean dan sinkronisasi manual |
+| **FR-009** | T | Unit test pengiriman payload ganda dengan *idempotency key* sama (`TC-IDEM-01`) |
+| **FR-010, FR-011** | I, D | Inspeksi data `cash_handovers` dan jejak selisih; demonstrasi serah terima berjenjang (`TC-HO-01`) |
+| **FR-012** | T | Uji integrasi dengan Notification Gateway tiruan (`TC-NOTIF-01`) |
+| **FR-013** | T | Uji isi laporan penutupan terhadap data sesi (`TC-REP-01`) |
+| **FR-014** | I, T | Inspeksi isi IndexedDB (terenkripsi) dan uji penghapusan setelah `SYNCED` |
+| **NFR-USE-01** | T, D | Uji waktu dan jumlah ketukan oleh petugas awam |
+| **NFR-USE-02, NFR-USE-03** | I, D | Inspeksi bar atas dan pesan galat; demonstrasi |
+| **NFR-PER-01 sampai NFR-PER-04** | T | Pengukuran waktu tulis lokal, uji kapasitas 5.000 transaksi, dan uji beban 100 transaksi per detik |
+| **NFR-PDP-01, NFR-SEC-01** | I | Inspeksi enkripsi lokal, konfigurasi TLS, dan algoritma hash |
+| **NFR-REL-01** | T | Uji koneksi putus saat sinkronisasi |
+| **DC-03** | I | Inspeksi repository terhadap kredensial |
+
+---
+
+## 5. Appendices (Lampiran)
+
+### 5.1 Glosarium istilah domain
 
 | Istilah | Definisi |
 | :--- | :--- |
-| **SRS** | *Software Requirements Specification*, dokumen spesifikasi kebutuhan perangkat lunak. |
-| **BMTZ** | Baitulmal Tazkia. |
-| **Booth** | Lokasi pengumpulan donasi pada kegiatan atau acara. |
-| **Sesi** | Periode operasional booth yang ditetapkan untuk pencatatan penerimaan. |
-| **Offline-first** | Pendekatan yang memungkinkan fungsi tertentu tetap berjalan ketika koneksi internet tidak tersedia. |
-| **Sinkronisasi** | Proses pertukaran data antara perangkat lokal dan sistem pusat. |
-| **API** | *Application Programming Interface*, antarmuka pertukaran data antarsistem. |
-| **QRIS** | *Quick Response Code Indonesian Standard*. |
-| **EDC** | *Electronic Data Capture*, mesin penerima pembayaran kartu debit/kredit. |
-| **UUID** | *Universally Unique Identifier*, standar identitas unik 128-bit untuk mencegah bentrok ID saat offline. |
-| **Idempotency** | Properti operasi di mana pengiriman permintaan berkali-kali memberikan hasil yang sama tanpa duplikasi. |
-| **Audit trail** | Catatan aktivitas dan perubahan yang dapat digunakan untuk menelusuri suatu kejadian. |
-| **Stakeholder** | Pihak yang memiliki kepentingan atau kewenangan terhadap proses maupun sistem. |
-| **TBD** | *To Be Determined*, hal yang masih perlu ditentukan. |
-| **RTM** | *Requirements Traceability Matrix*, matriks keterlacakan kebutuhan. |
+| **BMTZ** | Baitulmal Tazkia, lembaga pengelola ZISWAF berbasis di Sentul, Bogor |
+| **Booth** | Titik penerimaan donasi langsung di lokasi acara |
+| **Sesi booth** | Periode operasional kasir pada satu booth, dari dibuka sampai ditutup |
+| **Petugas Booth** | Relawan yang mencatat donasi dan menjaga kas di booth |
+| **Koordinator Lapangan** | Pihak yang mengawasi booth dan menerima serah terima kas dari petugas |
+| **Handover** | Serah terima kas fisik antarperan beserta berita acaranya |
+| **Selisih (discrepancy)** | Perbedaan antara kas fisik yang dihitung dan kas menurut catatan sistem |
+| **Offline-first** | Pola arsitektur yang mengutamakan penyimpanan data di lokal sebelum disinkronkan ke server |
+| **IndexedDB** | Database NoSQL transaksional di dalam browser untuk menyimpan data transaksi lokal |
+| **UUID v7** | Universally Unique Identifier berbasis urutan waktu milidetik, dibuat di client |
+| **Idempotency key** | Token unik (UUID) yang menjamin permintaan API yang diulang tidak menghasilkan record ganda |
+| **e-Receipt** | Bukti donasi elektronik yang dikirim lewat WhatsApp, SMS, atau email |
+| **QRIS** | Quick Response Code Indonesian Standard, standar kode QR pembayaran |
+| **EDC** | Electronic Data Capture, mesin pembayaran kartu |
+| **Closing report** | Laporan penutupan booth per sesi kasir dan per acara |
+| **BPMN 2.0** | Business Process Model and Notation, notasi standar pemodelan alur bisnis |
 
-### 1.5 Referensi
-1. Workbook Proyek Kelompok 6 — Booth Luring, Baitulmal Tazkia.
-2. ISO/IEC/IEEE 29148:2018 — *Systems and software engineering — Life cycle processes — Requirements engineering*.
-3. ISO/IEC 25010:2023 — *Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*.
-4. Kontrak API antarsubsistem BMTZ — *menunggu dokumen final*.
-5. Catatan hasil wawancara dan observasi stakeholder — *belum tersedia pada tahap penyusunan ini*.
+### 5.2 Akronim dan singkatan
 
-### 1.6 Ikhtisar Dokumen (Format Outline SRS)
-Dokumen SRS ini disusun mengikuti standar **ISO/IEC/IEEE 29148:2018** yang diorganisasikan ke dalam 12 bagian utama:
-* **Bab 1 (Pendahuluan):** Menjelaskan tujuan, ruang lingkup, tujuan bisnis, definisi istilah, referensi, dan struktur outline dokumen.
-* **Bab 2 (Deskripsi Umum & Proses Bisnis):** Menguraikan perspektif produk, perbandingan proses bisnis *As-Is* vs *To-Be*, rincian alur kerja operasional, diagram BPMN/Swimlane, profil pengguna, serta batasan dan asumsi.
-* **Bab 3 (Kebutuhan Fungsional):** Merinci daftar layanan dan fungsi spesifik (FR-01 hingga FR-16) yang wajib disediakan sistem.
-* **Bab 4 (Kebutuhan Antarmuka Eksternal & UI Mockup):** Menjabarkan spesifikasi antarmuka pengguna beserta wireframe/UI mockup layar utama, antarmuka perangkat keras, perangkat lunak, dan protokol komunikasi.
-* **Bab 5 (Kebutuhan Data):** Mendefinisikan entitas data, kamus data lengkap (nama field, tipe data, panjang karakter, sifat wajib/opsional, dan aturan validasi), serta kebijakan integritas dan retensi.
-* **Bab 6 (Kebutuhan Nonfungsional):** Menetapkan standar kualitas sistem berdasarkan ISO/IEC 25010:2023 dengan target metrik yang terukur.
-* **Bab 7 s.d. Bab 12:** Memuat aturan bisnis, skenario pengecualian, skenario pengujian/verifikasi, matriks keterlacakan (RTM), isu terbuka, dan prosedur manajemen perubahan.
-
----
-
-## 2. Deskripsi Umum & Proses Bisnis
-
-### 2.1 Perspektif Produk
-Subsistem Penerimaan Donasi Luring merupakan bagian dari ekosistem sistem BMTZ. Subsistem berinteraksi dengan petugas booth, data donasi, sistem pusat, layanan pembayaran, dan subsistem lain yang membutuhkan data penerimaan donasi.
-
-Gambaran konteks awal:
-* **Petugas booth:** mencatat transaksi penerimaan donasi.
-* **Sistem penerimaan donasi luring:** mengelola pencatatan lokal, status transaksi, dan sinkronisasi.
-* **Sistem pusat BMTZ:** menerima data transaksi yang disinkronkan sesuai kontrak API.
-* **Layanan pembayaran:** menyediakan informasi yang relevan untuk pembayaran digital sesuai integrasi yang disepakati.
-* **Subsistem rekonsiliasi dan settlement:** menggunakan data transaksi dan setoran yang relevan.
-* **Subsistem relawan dan operasional acara:** menyediakan informasi penugasan petugas per sesi sesuai kontrak integrasi.
-
-### 2.2 Analisis dan Alur Proses Bisnis (As-Is & To-Be)
-
-#### 2.2.1 Proses Bisnis Saat Ini (As-Is) dan Permasalahan
-Pada kegiatan operasional booth luring di lapangan (seperti di basement masjid, aula pameran, atau pusat perbelanjaan), pencatatan donasi sering menghadapi kendala berikut:
-1. **Ketergantungan Koneksi / Pencatatan Manual:** Ketika sinyal internet di lokasi acara buruk, petugas tidak dapat mengakses formulir web pusat sehingga beralih mencatat di kuitansi kertas atau spreadsheet lokal.
-2. **Risiko Kehilangan & Duplikasi Data:** Saat memindahkan catatan kertas/spreadsheet ke sistem pusat secara manual setelah acara selesai, sering terjadi salah ketik nominal, kehilangan bukti fisik, atau penginputan ganda (*double input*) akibat koneksi yang *timeout* saat menekan tombol simpan.
-3. **Sulitnya Rekonsiliasi Tunai:** Serah-terima uang tunai dari petugas booth ke koordinator lapangan sering kali tidak memiliki bukti rekap sistem yang *real-time*, sehingga selisih uang fisik baru diketahui berhari-hari kemudian oleh bagian keuangan.
-
-#### 2.2.2 Proses Bisnis Usulan (To-Be) & Tabel Skenario Operasional
-Subsistem Penerimaan Donasi Luring menerapkan arsitektur **Offline-First** dengan tahapan proses bisnis terstruktur sebagai berikut:
-
-| Kode Proses | Nama Proses Bisnis | Aktor Terlibat | Kondisi Awal (Pre-Condition) | Alur Proses Utama (Normal Flow) | Alur Alternatif / Pengecualian (Exception Flow) | Kondisi Akhir (Post-Condition) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **BP-01** | Pembukaan Sesi Booth | Petugas Booth | Petugas telah login dan memiliki penugasan booth aktif. | 1. Petugas memilih lokasi booth dan shift/sesi.<br>2. Petugas memasukkan saldo kas awal (*modal kembalian*).<br>3. Sistem membuka sesi dan mengunci ID Sesi pada perangkat. | Jika perangkat sedang offline saat mulai sesi, sistem menggunakan data penugasan yang telah di-*cache* sebelumnya. | Sesi berstatus `OPEN` dan siap menerima input transaksi. |
-| **BP-02** | Pencatatan Donasi (Tunai, QRIS, Kartu) | Petugas Booth, Donatur | Sesi berstatus `OPEN`. | 1. Petugas menginput data donatur (opsional/anonim), jenis akad/program donasi, nominal, dan metode bayar.<br>2. Untuk Tunai: Petugas menerima uang fisik.<br>3. Untuk QRIS/EDC: Petugas menampilkan QRIS/memproses EDC dan menginput nomor referensi pembayaran.<br>4. Sistem memvalidasi input dan membuat `client_transaction_id` (UUID v4).<br>5. Sistem menyimpan transaksi ke database lokal dan langsung mengirim ke Server Pusat jika online. | **Jika Offline / Koneksi Lambat:**<br>Sistem menyimpan transaksi ke *Local Storage* (IndexedDB) dengan status `PENDING_SYNC` dalam waktu $< 1$ detik tanpa menghambat antrean donatur. | Transaksi tercatat dengan aman (status `SYNCED` atau `PENDING_SYNC`). |
-| **BP-03** | Sinkronisasi Otomatis & Deduplikasi | Subsistem Luring, Server Pusat BMTZ | Terdapat transaksi berstatus `PENDING_SYNC` atau `FAILED_SYNC` di perangkat. | 1. Sistem mendeteksi koneksi internet kembali stabil.<br>2. *Background worker* mengambil antrean transaksi lokal secara berurutan (FIFO).<br>3. Sistem mengirim payload ke API Pusat dengan menyertakan `idempotency_key` (`client_transaction_id`).<br>4. Server Pusat memeriksa keunikan ID, menyimpan data, dan mengembalikan HTTP 200/201.<br>5. Aplikasi mengubah status lokal menjadi `SYNCED`. | **Jika Duplikat Terdeteksi:** Server Pusat mengenali `idempotency_key` yang sudah ada, tidak membuat record baru, dan mengembalikan respons sukses agar aplikasi lokal menandai `SYNCED`.<br>**Jika Timeout/5xx:** Sistem melakukan *retry* otomatis dengan *exponential backoff*. | Seluruh transaksi lokal tersinkronisasi dengan database pusat tanpa duplikasi. |
-| **BP-04** | Penutupan Sesi & Serah-Terima Tunai | Petugas Booth, Koordinator, Bagian Keuangan | Periode sesi berakhir. | 1. Petugas menekan tombol "Tutup Sesi" dan sistem mengalkulasi total penerimaan (Tunai vs Non-Tunai).<br>2. Petugas menghitung uang fisik tunai dan memasukkan nominal fisik ke sistem.<br>3. Koordinator memeriksa kesesuaian uang fisik dengan rekap sistem.<br>4. Koordinator melakukan konfirmasi terima uang pada sistem (otorisasi PIN/Tanda Tangan Digital). | **Jika Terdapat Selisih:** Sistem mewajibkan pengisian kolom `discrepancy_note` (alasan selisih kurang/lebih) sebelum serah-terima dapat disahkan.<br>**Jika Masih Ada `PENDING_SYNC`:** Sistem memberi peringatan dan menandai penutupan sebagai `PROVISIONAL_CLOSE` hingga sinkronisasi tuntas. | Sesi berstatus `CLOSED` dan berita acara serah-terima tunai tercatat dalam *audit trail*. |
-
-#### 2.2.3 Diagram Proses Bisnis (BPMN / Swimlane Diagram)
-Berikut merupakan alur proses bisnis operasional pencatatan donasi luring, sinkronisasi data, dan serah-terima uang tunai dalam bentuk diagram Mermaid:
-
-```mermaid
-graph TB
-    %% Swimlane 1: Petugas Booth
-    subgraph Petugas_Booth[" Petugas Booth "]
-        A1([Mulai Sesi Booth]) --> A2[Terima Donasi dari Donatur]
-        A2 --> A3{Pilih Metode Pembayaran}
-        
-        A3 -- Tunai --> A4[Terima Uang Tunai & Input Transaksi]
-        A3 -- QRIS / Kartu --> A5[Tampilkan QRIS / Mesin EDC]
-        A5 --> A6[Terima Konfirmasi & Input Transaksi]
-        
-        A4 --> A7{Cek Koneksi Internet}
-        A6 --> A7
-        
-        A7 -- Offline --> A8[Simpan Transaksi di Penyimpanan Lokal]
-        A7 -- Online --> A9[Kirim Transaksi Langsung ke Pusat]
-        
-        A8 --> A10[Lanjutkan Transaksi Lainnya]
-        A10 --> A11[Koneksi Tersedia Kembali]
-        A11 --> A9
-        
-        A12[Sesi Selesai: Hitung Total Fisik Tunai] --> A13[Serahkan Uang Tunai & Rekap Sesi ke Koordinator]
-    end
-
-    %% Swimlane 2: Subsistem Luring
-    subgraph Subsistem_Luring[" Subsistem Luring (Aplikasi Perangkat) "]
-        A8 -.-> B1[(Storage Lokal Perangkat)]
-        A9 --> B2[Validasi Structure Data & Buat Transaksi ID Unik]
-        B2 --> B3{Cek Duplikasi Data}
-        B3 -- Duplikat Detected --> B4[Batalkan / Tandai Redundant]
-        B3 -- Valid / Unik --> B5[Kirim API Payload ke Server Pusat]
-        B5 --> B6{Respons Server Pusat?}
-        B6 -- Gagal / Timeout --> B7[Tandai Status: Pending Sync / Queue]
-        B6 -- Sukses 200 OK --> B8[Tandai Status: Synced]
-    end
-
-    subgraph Server_Pusat[" Server Pusat BMTZ "]
-        B5 .-> C1[Proses API Receiver BMTZ]
-        C1 --> C2[(Database Utama BMTZ)]
-        C2 .-> B6
-    end
-
-    %% Swimlane 3: Koordinator & Keuangan
-    subgraph Koordinator_Keuangan[" Koordinator & Bagian Keuangan "]
-        A13 --> D1[Terima Uang Tunai Fisik & Buka Menu Serah-Terima]
-        D1 --> D2{Verifikasi Total Fisik vs System Rekap}
-        D2 -- Sesuai / Balance --> D3[Konfirmasi & Simpan Catatan Serah-Terima]
-        D2 -- Terdapat Selisih --> D4[Input Catatan Selisih & Alasan]
-        D4 --> D3
-        D3 --> D5([Proses Sesi Selesai & Pembukuan])
-    end
-```
-
-### 2.3 Kelas Pengguna dan Pemangku Kepentingan
-
-| Pengguna / Pihak | Tanggung Jawab atau Kepentingan Awal | Hak Akses Utama | Status |
-| :--- | :--- | :--- | :--- |
-| **Petugas booth** | Mencatat penerimaan donasi pada kegiatan booth, membuka/menutup sesi, dan menyerahkan uang tunai. | Input transaksi, lihat rekap sesi sendiri, picu sinkronisasi manual, buat draf serah-terima. | Kandidat; perlu validasi |
-| **Koordinator** | Memverifikasi dan menerima serah-terima uang tunai dari petugas di lapangan serta mengesahkan koreksi. | Verifikasi & *approve* serah-terima tunai, otorisasi pembatalan/koreksi transaksi, lihat rekap seluruh booth acara. | Kandidat; perlu validasi |
-| **Bagian keuangan** | Melakukan rekonsiliasi data setoran tunai maupun settlement non-tunai (QRIS/EDC). | Lihat seluruh laporan sesi, audit trail serah-terima, dan ekspor data rekonsiliasi. | Kandidat; perlu validasi |
-| **Administrator sistem** | Mengelola master data booth, sesi acara, konfigurasi API, dan manajemen akun. | Konfigurasi sistem dan manajemen peran pengguna (*Role-Based Access Control*). | Peran dan kewenangan belum ditentukan |
-| **Pengelola operasional BMTZ** | Memvalidasi prosedur dan aturan bisnis. | Pemilik proses bisnis (*Business Owner*). | Nama narasumber belum ditentukan |
-| **Tim pengembang & penguji** | Mengimplementasikan dan memverifikasi pemenuhan kebutuhan sistem. | Lingkungan *development* dan *staging*. | Tim proyek |
-
-### 2.4 Lingkungan Operasional
-* Kegiatan berlangsung pada booth di mal, masjid, dan lokasi acara dengan mobilitas tinggi.
-* Perangkat petugas berupa *smartphone*, tablet, atau laptop yang menjalankan peramban web modern (*Progressive Web App* / PWA) dan sering mengalami keterbatasan/ketiadaan sinyal seluler maupun Wi-Fi.
-* Pencatatan transaksi wajib tetap berjalan normal ketika koneksi internet terputus (*offline-first*).
-* Data yang tersimpan lokal dikirimkan ke sistem pusat secara otomatis maupun manual ketika koneksi kembali tersedia.
-
-### 2.5 Batasan dan Ketergantungan
-1. Subsistem merupakan bagian dari proyek BMTZ dan harus mengikuti batas integrasi antarsubsistem.
-2. Pertukaran data antarsubsistem dilakukan melalui kontrak API berformat JSON melalui protokol HTTPS yang disepakati.
-3. Struktur database internal tidak boleh mengasumsikan hubungan *foreign key* langsung melintasi batas database subsistem lain.
-4. Integrasi pembayaran QRIS bergantung pada kontrak dan ketersediaan layanan pembayaran (*Payment Gateway*) yang digunakan proyek.
-5. Struktur identitas donatur dan data transaksi harus mengikuti kontrak dengan subsistem CRM/Donatur dan Rekonsiliasi.
-
-### 2.6 Asumsi dan Hal yang Belum Dipastikan
-
-| ID | Pernyataan | Status |
-| :--- | :--- | :--- |
-| **ASM-01** | Pencatatan transaksi perlu tetap tersedia ketika koneksi internet tidak tersedia. | Berdasarkan ruang lingkup workbook |
-| **ASM-02** | Data transaksi perlu disinkronkan ke sistem pusat ketika koneksi tersedia. | Berdasarkan ruang lingkup workbook |
-| **ASM-03** | Sistem memerlukan mekanisme untuk mengidentifikasi potensi transaksi duplikat. | Berdasarkan risiko pada workbook |
-| **ASM-04** | Setiap tahapan serah-terima uang tunai harus dapat ditelusuri. | Berdasarkan ruang lingkup workbook |
-| **ASM-05** | Donatur boleh memilih untuk berdonasi secara anonim (Hamba Allah) tanpa wajib memberikan nomor telepon atau email. | Belum dikonfirmasi; perlu validasi |
-| **ASM-06** | Semua jenis pembayaran digital dapat diverifikasi secara otomatis atau melalui input referensi manual saat offline. | Belum dikonfirmasi |
-| **ASM-07** | Transaksi yang telah dicatat hanya boleh dibatalkan/dikoreksi dengan otorisasi Koordinator dan meninggalkan jejak audit. | Belum dikonfirmasi |
-
----
-
-## 3. Kebutuhan Fungsional
-
-### 3.1 Pencatatan Donasi
-
-#### FR-01 — Pencatatan Transaksi Donasi
-Sistem harus menyediakan fungsi untuk mencatat transaksi penerimaan donasi pada booth dan sesi yang teridentifikasi.
-* **Kriteria verifikasi awal:**
-  * Transaksi dapat dimasukkan melalui antarmuka pencatatan.
-  * Transaksi yang memenuhi aturan validasi dapat disimpan.
-  * Transaksi yang tidak memenuhi aturan validasi ditolak disertai pesan kesalahan pada field terkait.
-* **Status:** Kandidat.
-
-#### FR-02 — Informasi Transaksi
-Sistem harus menyimpan informasi transaksi yang diperlukan untuk identifikasi, penelusuran, dan pelaporan.
-* **Informasi kandidat meliputi:** Identitas unik transaksi (`client_transaction_id`), identitas booth dan sesi, tanggal dan waktu pencatatan perangkat, kategori program donasi, nama/kontak donatur (opsional), nominal donasi, metode pembayaran, status transaksi, dan status sinkronisasi.
-* **Status:** Kandidat; skema data perlu divalidasi.
-
-#### FR-03 — Metode Pembayaran
-Sistem harus mendukung pencatatan metode pembayaran tunai (`CASH`), QRIS (`QRIS`), dan kartu debit/kredit (`CARD`) sesuai ruang lingkup proyek. Sistem harus membedakan pencatatan transaksi dari konfirmasi keberhasilan pembayaran apabila konfirmasi pembayaran tersedia melalui layanan terkait.
-* **Kriteria verifikasi awal:**
-  * Metode pembayaran yang diizinkan dapat dipilih.
-  * Metode yang tidak valid ditolak.
-  * Untuk pembayaran `QRIS` dan `CARD` dalam kondisi luring, sistem menyediakan kolom nomor referensi/approval code atau unggah foto bukti bayar.
-* **Status:** Kandidat; aturan konfirmasi pembayaran perlu divalidasi.
-
-### 3.2 Operasi Luring & Sinkronisasi
-
-#### FR-04 — Penyimpanan Lokal
-Sistem harus memungkinkan transaksi disimpan pada penyimpanan lokal perangkat (IndexedDB / Local Database) ketika koneksi internet tidak tersedia.
-* **Kriteria verifikasi awal:**
-  * Transaksi yang memenuhi validasi dapat disimpan saat perangkat offline.
-  * Pengguna memperoleh umpan balik visual bahwa transaksi tersimpan secara lokal.
-  * Data yang belum dikirim ke sistem pusat dapat dibedakan dari data yang telah tersinkron.
-* **Status:** Kandidat.
-
-#### FR-05 — Status Sinkronisasi
-Sistem harus menyediakan indikator status yang membedakan transaksi yang belum disinkronkan (`PENDING_SYNC`), sedang diproses (`SYNCING`), berhasil disinkronkan (`SYNCED`), atau mengalami kegagalan (`FAILED_SYNC`).
-* **Kriteria verifikasi awal:** Status sesuai dengan hasil proses sinkronisasi, kegagalan sinkronisasi tidak ditampilkan sebagai keberhasilan, serta pengguna dapat melihat daftar transaksi yang memerlukan penanganan lebih lanjut.
-* **Status:** Kandidat.
-
-#### FR-06 — Sinkronisasi Transaksi
-Sistem harus mengirimkan transaksi lokal yang berada dalam antrean ke sistem pusat secara otomatis ketika koneksi tersedia kembali, serta menyediakan tombol pemicu sinkronisasi manual ("Sinkronkan Sekarang").
-* **Kriteria verifikasi awal:**
-  * Transaksi berstatus `PENDING_SYNC` masuk ke antrean pengiriman saat online.
-  * Respons sistem pusat dicatat beserta `synced_at` sesuai kontrak API.
-  * Transaksi yang gagal dikirim tetap tersimpan di lokal untuk percobaan pengiriman berikutnya.
-* **Status:** Kandidat.
-
-#### FR-07 — Penanganan Transaksi Duplikat
-Sistem harus mendukung identifikasi dan pencegahan duplikasi transaksi selama pencatatan atau pengiriman ulang sinkronisasi menggunakan mekanisme `idempotency_key` berbasis UUID.
-* **Kriteria verifikasi awal:**
-  * Pengiriman ulang transaksi yang sama akibat koneksi terputus di tengah jalan dapat dikenali oleh server berdasarkan `client_transaction_id`.
-  * Sistem tidak menghasilkan transaksi ganda di server pusat akibat pengiriman ulang payload yang sama.
-  * Peringatan muncul di layar petugas apabila mendeteksi input dengan nominal, metode bayar, dan nama donatur yang sama persis dalam rentang waktu $< 60$ detik.
-* **Status:** Kandidat.
-
-### 3.3 Serah-Terima Uang Tunai
-
-#### FR-08 — Pencatatan Serah-Terima
-Sistem harus mendukung pencatatan serah-terima uang tunai dari petugas booth kepada koordinator dan tahapan selanjutnya sesuai prosedur BMTZ.
-* **Informasi kandidat meliputi:** Referensi sesi atau acara, pihak yang menyerahkan, pihak yang menerima, nominal tunai menurut sistem, nominal uang tunai fisik yang dihitung, selisih (*discrepancy*), waktu serah-terima, status konfirmasi, dan catatan selisih jika ditemukan.
-* **Status:** Kandidat.
-
-#### FR-09 — Penelusuran Tahapan Serah-Terima
-Sistem harus menyediakan riwayat berurutan (*audit trail*) yang dapat digunakan untuk menelusuri tahapan perpindahan uang tunai dari Petugas Booth $\rightarrow$ Koordinator Lapangan $\rightarrow$ Bagian Keuangan.
-* **Status:** Kandidat.
-
-### 3.4 Pelaporan dan Pencarian
-
-#### FR-10 — Rekap Penerimaan
-Sistem harus menyediakan rekap penerimaan donasi secara *real-time* pada perangkat berdasarkan sesi booth atau rentang waktu yang dipilih.
-* **Status:** Kandidat.
-
-#### FR-11 — Rincian Metode Pembayaran
-Sistem harus menyajikan rincian total dan jumlah transaksi penerimaan yang dipisahkan berdasarkan metode pembayaran (`CASH`, `QRIS`, `CARD`) serta memisahkan mana yang sudah `SYNCED` dan `PENDING_SYNC`.
-* **Status:** Kandidat.
-
-#### FR-12 — Pencarian Transaksi
-Sistem harus menyediakan fungsi pencarian dan penyaringan (*filter*) transaksi berdasarkan ID transaksi, nama donatur, metode pembayaran, atau status sinkronisasi.
-* **Status:** Kandidat.
-
-#### FR-13 — Penutupan Sesi atau Acara
-Sistem harus mendukung penyusunan rekap penutupan penerimaan per sesi atau acara. Aturan penutupan harus memberi peringatan jika masih terdapat transaksi yang belum tersinkron (`PENDING_SYNC`).
-* **Status:** Kandidat.
-
-### 3.5 Akses dan Pengelolaan Data
-
-#### FR-14 — Pengendalian Akses
-Sistem harus membatasi akses terhadap fungsi dan data sesuai peran pengguna (*Petugas Booth*, *Koordinator*, *Keuangan*, *Admin*) menggunakan autentikasi token.
-* **Status:** Kandidat.
-
-#### FR-15 — Koreksi dan Pembatalan Transaksi
-Apabila koreksi atau pembatalan transaksi (*void*) dilakukan, sistem wajib menerapkan mekanisme *soft-delete*/pembatalan berotorisasi tanpa menghapus baris data asli, mewajibkan pengisian alasan pembatalan, serta mencatatnya ke dalam *audit trail*.
-* **Status:** Kandidat.
-
-#### FR-16 — Pertukaran Data dengan Sistem Terkait
-Sistem harus menyediakan pertukaran data melalui kontrak RESTful API yang disepakati dengan sistem pusat dan subsistem terkait.
-* **Status:** Kandidat.
-
----
-
-## 4. Kebutuhan Antarmuka Eksternal & UI Mockup
-
-### 4.1 Kebutuhan Antarmuka Pengguna
-
-| ID | Kebutuhan Antarmuka Pengguna |
+| Akronim | Kepanjangan |
 | :--- | :--- |
-| **UI-01** | Antarmuka pencatatan harus menampilkan label, format mata uang Rupiah (Rp), dan informasi input yang jelas. |
-| **UI-02** | Sistem harus memberikan umpan balik visual langsung (*inline error message*) terhadap input yang tidak valid. |
-| **UI-03** | Status koneksi perangkat (`ONLINE` / `OFFLINE`) dan jumlah antrean sinkronisasi harus selalu tampil pada *header* aplikasi. |
-| **UI-04** | Pesan kegagalan harus membantu pengguna memahami tindakan berikutnya dalam bahasa Indonesia yang jelas tanpa menampilkan *stack trace* atau informasi teknis sensitif. |
-| **UI-05** | Antarmuka web harus bersifat *responsive* (*mobile-first*) agar nyaman dioperasikan dengan satu atau dua tangan pada tablet/smartphone di booth lapangan. |
-| **UI-06** | Validasi input harus diterapkan baik pada sisi klien (*client-side*) saat offline maupun diverifikasi ulang pada sisi server (*server-side*) saat sinkronisasi. |
+| **SRS** | Software Requirements Specification |
+| **FR** | Functional Requirement |
+| **NFR** | Non-Functional Requirement |
+| **PWA** | Progressive Web App |
+| **RTM** | Requirements Traceability Matrix |
+| **UC** | Use Case |
+| **BG** | Business Goal |
+| **DC** | Design Constraint |
+| **IF** | Interface |
+| **OI** | Open Issue |
+| **CR** | Change Request |
+| **MoSCoW** | Must, Should, Could, Won’t |
+| **UU PDP** | Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi |
+| **TBD** | To Be Determined |
+| **PIC** | Person in Charge |
 
-### 4.2 Rancangan Antarmuka Pengguna (UI Mockup / Wireframe)
+### 5.3 Requirements Traceability Matrix (RTM)
+RTM disusun ulang dari SRS v1.0.0 dengan ID task *as-is* (`T-01` sampai `T-07`) dan penomoran FR baru. Nama kelas dan *test case* yang belum ditetapkan ditandai `[TBD]`.
 
-Berikut adalah rancangan *low-fidelity wireframe* (UI Mockup) untuk 4 layar utama Subsistem Penerimaan Donasi Luring BMTZ:
+| Req ID | Kebutuhan | Prioritas | Tujuan bisnis | Use case | Task as-is | Modul / kelas terkait | Metode | Test case |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **FR-001** | Pencatatan donasi saat luring | Must | BG-01, BG-04 | UC-02 | T-02 | `DonationService.saveOffline()` | T, D | TC-OFF-01 |
+| **FR-002** | Form pencatatan donasi | Must* | BG-04 | UC-02 | T-02 | `[TBD]` | T, D | `[TBD]` |
+| **FR-003** | Validasi input donasi | Must* | BG-04 | UC-02 | T-02 | `[TBD]` | T | `[TBD]` |
+| **FR-004** | ID referensi eksternal QRIS dan EDC | Must* | BG-03 | UC-02 | T-01 | `[TBD]` | T | `[TBD]` |
+| **FR-005** | Pengelolaan sesi booth | Must* | BG-05 | UC-01 | T-01 | `[TBD]` | T | `[TBD]` |
+| **FR-006** | Sinkronisasi otomatis | Must | BG-01 | UC-04 | T-07 | `SyncWorker.processQueue()` | T | TC-SYNC-01 |
+| **FR-007** | Status jaringan, antrean, sinkron manual | Should* | BG-01 | UC-03 | T-07 | `[TBD]` | D | `[TBD]` |
+| **FR-008** | Retry sinkronisasi gagal | Must* | BG-01 | UC-04 | T-07 | `SyncWorker.processQueue()` | T | `[TBD]` |
+| **FR-009** | Idempotency | Must | BG-02 | UC-05 | T-07 | `DonationController.sync()` | T | TC-IDEM-01 |
+| **FR-010** | Serah terima kas berjenjang | Must | BG-03 | UC-06, UC-07 | T-03, T-05, T-06 | `HandoverService.create()` | I, D | TC-HO-01 |
+| **FR-011** | Selisih kas dan jejak audit | Must | BG-03 | UC-06, UC-07 | T-04, T-06 | `HandoverService.create()` | I, D | TC-HO-01 |
+| **FR-012** | e-Receipt WhatsApp | Should | - | UC-08 | Baru | `NotificationGateway.send()` | T | TC-NOTIF-01 |
+| **FR-013** | Laporan penutupan | Must | BG-05 | UC-09 | T-04, T-07 | `ReportService.getClosing()` | T | TC-REP-01 |
+| **FR-014** | Enkripsi dan penghapusan data donatur lokal | Must* | - | UC-10 | Tidak ada | `[TBD]` | I, T | `[TBD]` |
 
-#### 4.2.1 Mockup 1: Halaman Login & Pembukaan Sesi Booth
-Digunakan oleh Petugas Booth saat memulai tugas pada sesi/shift acara.
+> Prioritas bertanda `*` adalah usulan penyusun (lihat 1.8).
 
-```text
-+-------------------------------------------------------------------+
-|  BMTZ - PENERIMAAN DONASI LURING              [Status: ● ONLINE]  |
-+-------------------------------------------------------------------+
-|                                                                   |
-|                 PEMBUKAAN SESI OPERASIONAL BOOTH                  |
-|                 --------------------------------                  |
-|  Petugas Login : Ahmad Fauzi (ID: PTG-2026-089)                   |
-|  Peran         : Petugas Booth                                    |
-|                                                                   |
-|  1. Pilih Lokasi Acara / Booth (*)                                |
-|     [ Dropdown: Booth Masjid Istiqlal - Zona Utama            v ] |
-|                                                                   |
-|  2. Pilih Sesi / Shift Operasional (*)                            |
-|     [ Dropdown: Sesi Pagi (08:00 - 12:00 WIB) - 04 Nov 2026   v ] |
-|                                                                   |
-|  3. Saldo Kas Awal / Uang Kembalian (Rp) (*)                      |
-|     [ Rp 200.000                                                ] |
-|                                                                   |
-|  4. Catatan Pembukaan Sesi (Opsional)                             |
-|     [ Kondisi perangkat baik, mesin EDC Mandiri siap.           ] |
-|                                                                   |
-|  +-------------------------------------------------------------+  |
-|  |                  [ MULAI SESI BOOTH SEKARANG ]              |  |
-|  +-------------------------------------------------------------+  |
-+-------------------------------------------------------------------+
-```
+#### 5.3.1 Pemetaan penomoran FR SRS v1.0.0 ke dokumen FR
 
-#### 4.2.2 Mockup 2: Halaman Utama Pencatatan Donasi (Mode Online / Offline)
-Layar kerja utama petugas untuk mencatat transaksi secara cepat di lapangan.
-
-```text
-+-------------------------------------------------------------------+
-|  BMTZ BOOTH: Masjid Istiqlal (Sesi Pagi)      [Status: ▲ OFFLINE] |
-|  Antrean Lokal Belum Sinkron: 3 Transaksi     [ Sinkronkan (3) ]  |
-+-------------------------------------------------------------------+
-|  [ + INPUT DONASI ]   [ RIWAYAT & SINKRON (18) ]   [ TUTUP SESI ] |
-+-------------------------------------------------------------------+
-|                                                                   |
-|  INFORMASI DONATUR                                                |
-|  [x] Donatur Anonim (Hamba Allah)                                 |
-|  Nama Donatur     : [ Hamba Allah                               ] |
-|  No. WhatsApp/HP  : [ 0812xxxxxxxx (Opsional untuk bukti WA)    ] |
-|                                                                   |
-|  RINCIAN PENERIMAAN DONASI                                        |
-|  Kategori Program (*) :                                           |
-|  (•) Zakat Maal   ( ) Infaq/Sedekah   ( ) Wakaf   ( ) Kemanusiaan |
-|                                                                   |
-|  Nominal Donasi (Rp) (*) :                                        |
-|  +-------------------------------------------------------------+  |
-|  | Rp  500.000                                                 |  |
-|  +-------------------------------------------------------------+  |
-|  Nominal Cepat: [Rp 50.000] [Rp 100.000] [Rp 250.000] [Rp 500.000]|
-|                                                                   |
-|  Metode Pembayaran (*) :                                          |
-|  +-------------------+ +-------------------+ +-----------------+  |
-|  | [•] TUNAI (CASH)  | | [ ] QRIS STATIS   | | [ ] KARTU / EDC |  |
-|  +-------------------+ +-------------------+ +-----------------+  |
-|                                                                   |
-|  No. Referensi / Approval Code (Wajib jika QRIS/EDC) :            |
-|  [ -                                                           ]  |
-|                                                                   |
-|  Catatan Tambahan (Doa / Pengkhususan) :                          |
-|  [ Semoga berkah untuk keluarga                                ]  |
-|                                                                   |
-|  +-------------------------------------------------------------+  |
-|  |          [ SIMPAN TRANSAKSI (TERSIMPAN DI LOKAL) ]          |  |
-|  +-------------------------------------------------------------+  |
-|  *Info: Perangkat sedang OFFLINE. Transaksi akan disimpan aman    |
-|   di penyimpanan perangkat dan dikirim otomatis saat online.      |
-+-------------------------------------------------------------------+
-```
-
-#### 4.2.3 Mockup 3: Halaman Antrean Sinkronisasi & Riwayat Transaksi Lokal
-Menampilkan transparansi status setiap transaksi (`SYNCED`, `PENDING_SYNC`, `FAILED_SYNC`) sesuai kebutuhan **FR-05**, **FR-06**, dan **FR-12**.
-
-```text
-+-------------------------------------------------------------------+
-|  BMTZ BOOTH: Masjid Istiqlal (Sesi Pagi)      [Status: ● ONLINE]  |
-|  Antrean Lokal Belum Sinkron: 2 Transaksi     [ ↻ Sinkronkan ]    |
-+-------------------------------------------------------------------+
-|  [ + INPUT DONASI ]   [ RIWAYAT & SINKRON (18) ]   [ TUTUP SESI ] |
-+-------------------------------------------------------------------+
-|  Cari: [ Ketik ID / Nama Donatur... ]  Filter: [ Semua Status v ] |
-|                                                                   |
-|  RINGKASAN SESI INI:                                              |
-|  • Total Penerimaan : Rp 4.250.000 (18 Transaksi)                 |
-|  • Tunai (Cash)     : Rp 2.500.000 | QRIS: Rp 1.250.000           |
-|  • Kartu (EDC)      : Rp   500.000                                |
-|  ---------------------------------------------------------------  |
-|  DAFTAR TRANSAKSI:                                                |
-|                                                                   |
-|  1. #TRX-9F8A-018 | 10:12 WIB | Hamba Allah                       |
-|     Program : Zakat Maal      | Metode : TUNAI                    |
-|     Nominal : Rp 500.000      | Status : [ ⏳ PENDING_SYNC ]      |
-|                                                                   |
-|  2. #TRX-7C2B-017 | 10:05 WIB | Bpk. Hendra (081234567890)        |
-|     Program : Infaq/Sedekah   | Metode : QRIS (Ref: 99281102)     |
-|     Nominal : Rp 250.000      | Status : [ ⚠️ FAILED_SYNC ]       |
-|     Info    : Timeout koneksi server.    [ Coba Kirim Ulang ]     |
-|                                                                   |
-|  3. #TRX-3A1D-016 | 09:50 WIB | Ibu Siti Aminah                   |
-|     Program : Wakaf Tunai     | Metode : KARTU (Ref: EDC-4412)    |
-|     Nominal : Rp 500.000      | Status : [ ✅ SYNCED - 09:51 WIB ]|
-|                                                  [ Ajukan Koreksi]|
-+-------------------------------------------------------------------+
-```
-
-#### 4.2.4 Mockup 4: Halaman Penutupan Sesi & Serah-Terima Tunai
-Digunakan bersama oleh Petugas Booth dan Koordinator Lapangan saat sesi berakhir (**FR-08**, **FR-09**, **FR-13**).
-
-```text
-+-------------------------------------------------------------------+
-|  BMTZ BOOTH: Masjid Istiqlal (Sesi Pagi)      [Status: ● ONLINE]  |
-|  Semua Transaksi Telah Tersinkron (0 Pending)                     |
-+-------------------------------------------------------------------+
-|  [ + INPUT DONASI ]   [ RIWAYAT & SINKRON (18) ]   [ TUTUP SESI ] |
-+-------------------------------------------------------------------+
-|              FORMULIR PENUTUPAN SESI & SERAH-TERIMA TUNAI         |
-|  ---------------------------------------------------------------  |
-|  REKAPITULASI SISTEM (OTOMATIS):                                  |
-|  • Saldo Kas Awal (Modal)       : Rp   200.000                    |
-|  • Total Donasi Tunai (10 Trx)  : Rp 2.500.000                    |
-|  • Total Donasi Non-Tunai (8)   : Rp 1.750.000 (QRIS & EDC)       |
-|  ---------------------------------------------------------------  |
-|  TOTAL UANG TUNAI WAJIB SETOR   : Rp 2.700.000 (Modal + Tunai)    |
-|                                                                   |
-|  PERHITUNGAN FISIK UANG TUNAI:                                    |
-|  Nominal Tunai Fisik Dihitung (*): [ Rp 2.650.000               ] |
-|  Selisih (Fisik - Sistem)        : [ - Rp 50.000 (KURANG)       ] |
-|                                                                   |
-|  Catatan / Alasan Selisih (Wajib diisi karena ada selisih) (*) :  |
-|  [ Terselip uang kembalian Rp 50.000 saat antrean ramai pukul 10 ]|
-|                                                                   |
-|  OTORISASI SERAH-TERIMA:                                          |
-|  Diserahkan Oleh (Petugas)    : Ahmad Fauzi (PTG-2026-089) [Sudah]|
-|  Diterima Oleh (Koordinator)* : [ Dropdown: Budi Santoso (KOR-02)]|
-|  PIN Otorisasi Koordinator *  : [ * * * * * *                   ] |
-|                                                                   |
-|  +-------------------------------------------------------------+  |
-|  |      [ KONFIRMASI SERAH-TERIMA & TUTUP SESI BOOTH ]         |  |
-|  +-------------------------------------------------------------+  |
-+-------------------------------------------------------------------+
-```
-
-### 4.3 Antarmuka Perangkat Keras
-Sistem berupa aplikasi berbasis web (*Progressive Web App*) yang berjalan pada perangkat bergerak (smartphone/tablet Android atau iOS) maupun laptop petugas tanpa ketergantungan pada perangkat keras khusus. Pencetakan struk fisik bersifat opsional (menggunakan printer thermal Bluetooth jika tersedia di masa mendatang), dan bukti transaksi utama dapat dikirimkan secara elektronik atau dilihat di layar.
-
-### 4.4 Antarmuka Perangkat Lunak
-
-| ID | Sistem / Layanan | Kebutuhan Antarmuka |
+| FR pada SRS v1.0.0 | Isi | FR pada dokumen ini |
 | :--- | :--- | :--- |
-| **IF-01** | Sistem pusat BMTZ | Pertukaran data transaksi, pembukaan/penutupan sesi, dan identitas donatur melalui REST API (JSON/HTTPS). |
-| **IF-02** | Layanan pembayaran QRIS | Pertukaran informasi *callback* pembayaran dinamis atau pencatatan referensi QRIS statis sesuai integrasi yang berlaku. |
-| **IF-03** | Subsistem Rekonsiliasi & Settlement | Penyediaan data transaksi yang telah `SYNCED` dan berita acara setoran tunai (`cash_handovers`). |
-| **IF-04** | Subsistem Relawan & Operasional Acara | Pengambilan daftar penugasan petugas per booth dan sesi acara melalui API. |
-| **IF-05** | Penyimpanan Lokal Peramban (IndexedDB) | Penyimpanan transaksi saat offline dan manajemen antrean sinkronisasi (*Sync Queue*) pada sisi perangkat klien. |
+| **FR-001** | Pencatatan donasi luring | FR-001 |
+| **FR-002** | Sinkronisasi otomatis | FR-006 |
+| **FR-003** | Idempotency | FR-009 |
+| **FR-004** | Serah terima kas berjenjang dan audit selisih | FR-010, FR-011 |
+| **FR-005** | e-Receipt WhatsApp | FR-012 |
+| **FR-006** | Laporan penutupan | FR-013 |
+| **Tidak ada** | Form, validasi, ID referensi, sesi booth, status antrean, retry, enkripsi lokal | FR-002, FR-003, FR-004, FR-005, FR-007, FR-008, FR-014 (dari dokumen FR) |
 
-### 4.5 Antarmuka Komunikasi
-* **Protokol Komunikasi:** HTTPS (TLS 1.2 / TLS 1.3) untuk seluruh pertukaran data dengan server pusat.
-* **Format Pertukaran Data:** JSON (*JavaScript Object Notation*) dengan pengodean karakter UTF-8.
-* **Mekanisme Autentikasi API:** *Bearer Token* berbasis JWT (*JSON Web Token*) serta penyertaan header `X-Idempotency-Key` pada endpoint pengiriman transaksi untuk mencegah duplikasi saat retry.
+### 5.4 Isu terbuka dan kandidat change request
 
----
+#### 5.4.1 Isu terbuka
+`OI-01` sampai `OI-04` berasal dari SRS v1.0.0. `OI-05` sampai `OI-14` ditemukan saat penggabungan dan diusulkan untuk dibahas pada walkthrough PIC.
 
-## 5. Kebutuhan Data (Spesifikasi Field, Tipe Data, dan Validasi)
-
-### 5.1 Daftar Entitas Data Awal
-
-| Entitas | Deskripsi | Tabel / Object Store Terkait |
-| :--- | :--- | :--- |
-| **Transaksi Donasi** | Catatan setiap penerimaan donasi dari donatur di booth. | `transactions` |
-| **Booth & Sesi Acara** | Periode operasional booth tempat petugas bertugas. | `booth_sessions` |
-| **Serah-Terima Tunai** | Catatan perpindahan fisik uang tunai dari petugas ke koordinator/keuangan. | `cash_handovers` |
-| **Antrean Sinkronisasi** | Catatan status pengiriman data dari penyimpanan lokal ke server pusat. | `sync_queues` |
-| **Catatan Aktivitas** | Catatan jejak audit (*audit log*) untuk setiap tindakan sensitif/perubahan data. | `audit_logs` |
-
-### 5.2 Spesifikasi Detail Field, Tipe Data, dan Aturan Validasi (Kamus Data)
-
-Berikut adalah spesifikasi detail atribut (*field*), tipe data, sifat wajib (*mandatory/optional*), dan aturan validasi (*validation rules*) yang harus diterapkan di sisi klien maupun server:
-
-#### 5.2.1 Tabel `transactions` (Transaksi Donasi)
-
-| Nama Field | Tipe Data | Wajib? | Aturan Validasi (Validation Rules) | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| `client_transaction_id` | `UUID (CHAR(36))` | Wajib (PK) | Format standar UUID v4 (`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`), unik secara global. | ID unik yang dibuat di perangkat saat transaksi dicatat; berfungsi sebagai *Idempotency Key*. |
-| `server_transaction_id` | `VARCHAR(50)` | Opsional | Unik di server pusat; bernilai `NULL` selama status masih `PENDING_SYNC`. | Nomor kuitansi/ID resmi dari Server Pusat BMTZ setelah sinkronisasi berhasil. |
-| `session_id` | `UUID (CHAR(36))` | Wajib (FK) | Harus merujuk pada `session_id` yang valid dan berstatus `OPEN` saat transaksi dibuat. | Identitas sesi operasional booth tempat transaksi dicatat. |
-| `booth_id` | `VARCHAR(30)` | Wajib | Tidak boleh kosong; sesuai daftar master booth aktif. | Identitas lokasi booth pengumpulan donasi. |
-| `officer_id` | `VARCHAR(30)` | Wajib | Harus sesuai dengan ID petugas yang sedang terautentikasi pada sesi tersebut. | Identitas petugas pencatat transaksi. |
-| `donor_name` | `VARCHAR(100)` | Wajib | Panjang 2–100 karakter; hanya huruf, spasi, titik, koma, dan apostrof. Jika `is_anonymous = true`, otomatis diisi `"Hamba Allah"`. | Nama lengkap donatur atau sebutan anonim. |
-| `is_anonymous` | `BOOLEAN` | Wajib | Nilai boolean (`true` atau `false`), nilai bawaan (*default*): `false`. | Penanda apakah donatur memilih tidak menyebutkan nama. |
-| `donor_phone` | `VARCHAR(20)` | Opsional | Jika diisi, wajib format nomor telepon valid (`^(\+62\|62\|0)8[1-9][0-9]{6,11}$`). | Nomor telepon/WhatsApp donatur untuk pengiriman bukti donasi. |
-| `donor_email` | `VARCHAR(100)` | Opsional | Jika diisi, wajib memenuhi format standar email (RFC 5322). | Alamat email donatur. |
-| `donation_category` | `ENUM` | Wajib | Nilai harus salah satu dari: `ZAKAT_MAAL`, `ZAKAT_FITRAH`, `INFAQ_SEDEKAH`, `WAKAF`, `KEMANUSIAAN`. | Jenis akad atau program peruntukan donasi. |
-| `amount` | `DECIMAL(15,2)` / `BIGINT` | Wajib | Bilangan bulat positif, tanpa desimal sen, nilai minimum $\ge 1000$ (Rp1.000) dan maksimum $\le 1000000000$ (Rp1 Miliar). | Nominal uang donasi dalam mata uang Rupiah (IDR). |
-| `payment_method` | `ENUM` | Wajib | Nilai harus salah satu dari: `CASH`, `QRIS`, `CARD`. | Metode pembayaran yang digunakan donatur. |
-| `payment_ref_no` | `VARCHAR(100)` | Kondisional | **Wajib diisi** jika `payment_method` adalah `QRIS` atau `CARD` (panjang 4–100 karakter alfanumerik). Opsional jika `CASH`. | Nomor referensi transaksi QRIS (RRN) atau *Approval Code* struk mesin EDC. |
-| `payment_status` | `ENUM` | Wajib | Nilai harus salah satu dari: `PAID`, `UNCONFIRMED`, `VOIDED`. | Status keberhasilan pembayaran transaksi. |
-| `sync_status` | `ENUM` | Wajib | Nilai harus salah satu dari: `PENDING_SYNC`, `SYNCING`, `SYNCED`, `FAILED_SYNC`, `CONFLICT`. Default saat offline: `PENDING_SYNC`. | Status sinkronisasi data transaksi ke server pusat. |
-| `notes` | `VARCHAR(255)` | Opsional | Maksimal 255 karakter teks biasa; disanitasi dari tag HTML/script (pencegahan XSS). | Catatan doa atau keterangan tambahan dari donatur. |
-| `recorded_at_client` | `TIMESTAMP (ISO 8601)` | Wajib | Format ISO 8601 dengan zona waktu (`YYYY-MM-DDTHH:mm:ss+07:00`); tidak boleh lebih besar dari waktu masa depan (*future timestamp check*). | Waktu ketika transaksi disimpan pada perangkat petugas. |
-| `synced_at_server` | `TIMESTAMP (ISO 8601)` | Opsional | Format ISO 8601; diisi oleh server pusat saat transaksi berhasil diterima. | Waktu ketika transaksi berhasil masuk ke database pusat. |
-
-#### 5.2.2 Tabel `booth_sessions` (Sesi Operasional Booth)
-
-| Nama Field | Tipe Data | Wajib? | Aturan Validasi (Validation Rules) | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| `session_id` | `UUID (CHAR(36))` | Wajib (PK) | Format standar UUID v4, unik. | ID unik sesi operasional booth. |
-| `booth_id` | `VARCHAR(30)` | Wajib (FK) | Harus terdaftar dalam master lokasi booth BMTZ. | ID lokasi booth. |
-| `event_id` | `VARCHAR(30)` | Wajib | Harus merujuk pada kode kegiatan/acara yang aktif. | ID acara/event induk. |
-| `officer_id` | `VARCHAR(30)` | Wajib | ID pengguna aktif dengan peran `PETUGAS_BOOTH`. | Petugas penanggung jawab sesi. |
-| `opening_cash` | `DECIMAL(15,2)` | Wajib | Angka numerik $\ge 0$ (boleh Rp0 jika tidak membawa uang kembalian). | Saldo uang tunai awal (modal kembalian) saat membuka sesi. |
-| `opened_at` | `TIMESTAMP` | Wajib | Format ISO 8601 yang valid. | Waktu pembukaan sesi booth. |
-| `closed_at` | `TIMESTAMP` | Opsional | Jika diisi, waktu `closed_at` harus $\ge$ `opened_at`. | Waktu penutupan sesi booth. |
-| `session_status` | `ENUM` | Wajib | Nilai harus salah satu dari: `OPEN`, `PROVISIONAL_CLOSE`, `CLOSED`. | Status operasional sesi saat ini. |
-
-#### 5.2.3 Tabel `cash_handovers` (Serah-Terima Uang Tunai)
-
-| Nama Field | Tipe Data | Wajib? | Aturan Validasi (Validation Rules) | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| `handover_id` | `UUID (CHAR(36))` | Wajib (PK) | Format standar UUID v4, unik. | ID unik berita acara serah-terima uang tunai. |
-| `session_id` | `UUID (CHAR(36))` | Wajib (FK) | Harus merujuk pada `session_id` yang valid. | Referensi sesi booth yang diserahterimakan. |
-| `handed_by_user_id` | `VARCHAR(30)` | Wajib | ID pengguna yang menyerahkan uang (Petugas Booth / Koordinator). | Pihak yang menyerahkan fisik uang tunai. |
-| `received_by_user_id` | `VARCHAR(30)` | Wajib | ID pengguna yang menerima uang (Koordinator / Keuangan); **tidak boleh sama** dengan `handed_by_user_id`. | Pihak yang menerima dan memverifikasi fisik uang tunai. |
-| `handover_stage` | `ENUM` | Wajib | Nilai harus salah satu dari: `BOOTH_TO_COORDINATOR`, `COORDINATOR_TO_FINANCE`. | Tahapan perpindahan uang tunai. |
-| `system_cash_amount` | `DECIMAL(15,2)` | Wajib | Dihitung otomatis oleh sistem (`opening_cash` + total transaksi `CASH` berstatus `PAID`); *read-only* bagi pengguna. | Total uang tunai seharusnya menurut catatan sistem. |
-| `physical_cash_amount`| `DECIMAL(15,2)` | Wajib | Angka numerik $\ge 0$. | Total uang tunai fisik hasil perhitungan aktual saat serah-terima. |
-| `discrepancy_amount` | `DECIMAL(15,2)` | Wajib | Kalkulasi otomatis: `physical_cash_amount - system_cash_amount` (bisa bernilai negatif, nol, atau positif). | Nilai selisih antara uang fisik dan catatan sistem. |
-| `discrepancy_note` | `VARCHAR(500)` | Kondisional | **Wajib diisi** (minimal 10 karakter) apabila `discrepancy_amount != 0`. Opsional jika `discrepancy_amount == 0`. | Penjelasan penyebab terjadinya selisih uang tunai. |
-| `handover_status` | `ENUM` | Wajib | Nilai harus salah satu dari: `DRAFT`, `VERIFIED`, `DISPUTED`, `APPROVED_FINANCE`. | Status pengesahan serah-terima tunai. |
-| `handed_over_at` | `TIMESTAMP` | Wajib | Format ISO 8601 yang valid. | Waktu pengesahan serah-terima. |
-
-#### 5.2.4 Tabel `sync_queues` (Antrean Sinkronisasi Lokal)
-
-| Nama Field | Tipe Data | Wajib? | Aturan Validasi (Validation Rules) | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| `queue_id` | `UUID (CHAR(36))` | Wajib (PK) | Format standar UUID v4. | ID unik antrean pengiriman data. |
-| `entity_type` | `ENUM` | Wajib | Nilai harus salah satu dari: `TRANSACTION`, `SESSION`, `HANDOVER`. | Jenis data yang akan disinkronkan ke server pusat. |
-| `entity_id` | `UUID (CHAR(36))` | Wajib | Merujuk pada ID record terkait (`client_transaction_id`, dll.). | ID entitas yang sedang mengantre. |
-| `payload_json` | `JSON / TEXT` | Wajib | Struktur JSON yang valid sesuai skema kontrak API BMTZ. | Paket data yang siap dikirimkan ke endpoint API. |
-| `retry_count` | `INTEGER` | Wajib | Bilangan bulat $\ge 0$, nilai awal `0`, batas maksimum percobaan otomatis `10`. | Jumlah percobaan pengiriman yang telah dilakukan. |
-| `last_attempt_at` | `TIMESTAMP` | Opsional | Format ISO 8601. | Waktu percobaan pengiriman terakhir. |
-| `last_error_code` | `VARCHAR(50)` | Opsional | Kode HTTP atau kode error aplikasi (misal: `TIMEOUT`, `HTTP_502`, `VALIDATION_ERR`). | Informasi kegagalan terakhir untuk kebutuhan *troubleshooting*. |
-
-#### 5.2.5 Tabel `audit_logs` (Catatan Aktivitas / Audit Trail)
-
-| Nama Field | Tipe Data | Wajib? | Aturan Validasi (Validation Rules) | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| `log_id` | `UUID (CHAR(36))` | Wajib (PK) | Format standar UUID v4; bersifat *append-only* (tidak boleh di-update atau di-delete). | ID unik catatan audit. |
-| `actor_user_id` | `VARCHAR(30)` | Wajib | ID pengguna yang melakukan tindakan. | Pelaku aktivitas di dalam sistem. |
-| `action_type` | `VARCHAR(50)` | Wajib | Contoh nilai: `CREATE_TRX`, `VOID_TRX`, `SYNC_SUCCESS`, `CONFIRM_HANDOVER`, `OPEN_SESSION`. | Jenis tindakan yang dilakukan. |
-| `target_entity_id` | `VARCHAR(50)` | Wajib | ID dari transaksi, sesi, atau serah-terima yang dikenai tindakan. | Objek data yang diubah/diakses. |
-| `old_value_json` | `JSON / TEXT` | Opsional | Format JSON valid; wajib terisi pada aksi perubahan/pembatalan (`VOID_TRX`). | Nilai data sebelum perubahan. |
-| `new_value_json` | `JSON / TEXT` | Opsional | Format JSON valid. | Nilai data sesudah perubahan. |
-| `created_at` | `TIMESTAMP` | Wajib | Format ISO 8601. | Waktu kejadian tercatat. |
-
-### 5.3 Integritas dan Konsistensi Data
-Sistem harus menjamin konsistensi data selama pencatatan luring dan sinkronisasi. Pembuatan ID transaksi wajib menggunakan `UUID v4` pada sisi perangkat klien agar tidak terjadi bentrok kunci utama (*Primary Key Collision*) antar-perangkat booth yang sedang sama-sama offline.
-
-### 5.4 Privasi dan Retensi
-Pengumpulan data pribadi donatur (nama, nomor telepon, email) dibatasi hanya untuk keperluan pencatatan donasi dan pengiriman bukti transaksi BMTZ sesuai Undang-Undang Pelindungan Data Pribadi (UU PDP). Data lokal pada peramban perangkat yang telah berstatus `SYNCED` dan melewati sesi yang telah `CLOSED` selama lebih dari 7 hari akan dibersihkan secara otomatis dari *storage* perangkat lokal setelah terverifikasi tersimpan di server pusat.
-
----
-
-## 6. Kebutuhan Nonfungsional (Non-Functional Requirements)
-
-Kebutuhan nonfungsional ini disusun mengacu pada karakteristik kualitas perangkat lunak **ISO/IEC 25010:2023** dengan target metrik yang spesifik dan dapat diuji:
-
-### 6.1 Keamanan (Security)
-
-| ID | Kategori ISO 25010 | Deskripsi Kebutuhan | Target Metrik Terukur | Metode Verifikasi |
-| :--- | :--- | :--- | :--- | :--- |
-| **NFR-01** | *Confidentiality & Authenticity* | Sistem harus membatasi akses terhadap fungsi dan data berdasarkan peran pengguna (*Role-Based Access Control*) menggunakan token JWT yang memiliki masa kedaluwarsa. | 100% endpoint API menolak permintaan tanpa token valid dengan kode `HTTP 401/403`. Masa aktif sesi tanpa aktivitas (*idle timeout*) maksimal 12 jam (1 shift acara). | Pengujian akses positif dan negatif (*Penetration / Authorization Testing*). |
-| **NFR-02** | *Confidentiality* | Pertukaran data antara perangkat petugas dan server pusat harus dienkripsi melalui jaringan. | Menggunakan protokol HTTPS dengan minimum TLS 1.2; seluruh koneksi HTTP biasa otomatis ditolak atau diarahkan ke HTTPS. | Pemeriksaan konfigurasi SSL/TLS dan uji *network sniffing*. |
-| **NFR-03** | *Integrity & Confidentiality* | Data transaksi dan kontak donatur di penyimpanan lokal perangkat (*IndexedDB*) yang belum tersinkron harus dilindungi dari modifikasi tidak sah. | Payload sensitif pada penyimpanan lokal dienkripsi (misal: AES-GCM via Web Crypto API) atau dilengkapi *hash checksum* (SHA-256) untuk mendeteksi manipulasi data lokal sebelum sinkronisasi. | Inspeksi penyimpanan lokal peramban (*DevTools Application Storage Inspection*). |
-| **NFR-04** | *Security / Non-repudiation* | Pesan kesalahan kepada pengguna tidak boleh menampilkan detail teknis internal (seperti struktur tabel SQL atau *stack trace*), dan setiap pembatalan transaksi wajib tercatat di *audit log*. | 0% *stack trace* tampil di antarmuka pengguna pada pengujian *error handling*; 100% aksi koreksi/serah-terima tercatat di tabel `audit_logs`. | Pengujian pesan kesalahan (*Negative Testing*) & inspeksi tabel audit. |
-
-### 6.2 Keandalan dan Ketersediaan (Reliability & Availability)
-
-| ID | Kategori ISO 25010 | Deskripsi Kebutuhan | Target Metrik Terukur | Metode Verifikasi |
-| :--- | :--- | :--- | :--- | :--- |
-| **NFR-05** | *Fault Tolerance* | Aplikasi pada perangkat petugas wajib tetap dapat digunakan untuk mencatat dan menyimpan transaksi meskipun koneksi internet terputus total (*Offline Capability*). | Ketersediaan fungsi pencatatan lokal mencapai **100%** selama perangkat menyala dan memiliki ruang simpan minimum 50 MB, walaupun jaringan berada dalam mode pesawat (*Airplane Mode*). | Simulasi putus koneksi (*Airplane Mode Testing*) saat transaksi berlangsung. |
-| **NFR-06** | *Recoverability* | Sistem tidak boleh kehilangan data transaksi yang sudah disimpan di lokal jika peramban tertutup paksa (*crash*), halaman di-*refresh*, atau baterai perangkat habis. | **RPO (*Recovery Point Objective*) = 0 transaksi hilang** untuk seluruh transaksi yang sudah mendapatkan notifikasi "Tersimpan di Lokal". | Uji *force-close browser* dan *reload* halaman saat terdapat antrean `PENDING_SYNC`. |
-| **NFR-07** | *Integrity & Fault Tolerance* | Pengiriman ulang transaksi saat sinyal tidak stabil harus menerapkan mekanisme *idempotency* dan *exponential backoff retry* agar tidak menghasilkan data ganda di server pusat. | **0% transaksi duplikat** di database server pusat ketika 1 transaksi yang sama dikirimkan berulang kali (hingga 10x *retry* beruntun). | Pengujian pengiriman ulang payload API dengan `client_transaction_id` yang sama. |
-| **NFR-08** | *Availability* | Server API penerima sinkronisasi pusat harus memiliki tingkat ketersediaan tinggi selama jam operasional kegiatan acara/booth. | *Uptime* Server Pusat minimal **99,5%** selama periode acara berlangsung. | Pemantauan *uptime server* dan uji beban. |
-
-### 6.3 Kinerja dan Efisiensi (Performance Efficiency)
-
-| ID | Kategori ISO 25010 | Deskripsi Kebutuhan | Target Metrik Terukur | Metode Verifikasi |
-| :--- | :--- | :--- | :--- | :--- |
-| **NFR-09** | *Time Behaviour* | Waktu respons penyimpanan transaksi ke penyimpanan lokal perangkat saat petugas menekan tombol "Simpan" harus cepat agar tidak menimbulkan antrean donatur di booth. | Waktu simpan lokal **$\le 1,0$ detik** (pada persentil ke-95 / P95) untuk pencatatan transaksi di perangkat. | Pengukuran waktu eksekusi pada perangkat uji (*Performance Profiling*). |
-| **NFR-10** | *Time Behaviour* | Waktu pemrosesan sinkronisasi transaksi dari perangkat ke sistem pusat ketika koneksi internet stabil (minimal 4G / Wi-Fi) harus efisien. | Waktu respons API per transaksi **$\le 3,0$ detik**, atau mampu menyinkronkan *batch* **50 transaksi dalam waktu $\le 10$ detik**. | Pengujian kinerja API (*API Load Testing* dengan k6 / JMeter). |
-| **NFR-11** | *Capacity* | Penyimpanan lokal aplikasi harus mampu menampung antrean transaksi selama kegiatan berlangsung tanpa koneksi internet, dan server pusat mampu menangani lonjakan sinkronisasi serentak. | Penyimpanan lokal mampu menyimpan minimal **1.000 transaksi per sesi** per perangkat; Server pusat mampu menangani minimal **50 *request* per detik (RPS)** dari berbagai booth secara bersamaan. | Uji kapasitas penyimpanan lokal dan *Stress Testing* server. |
-
-### 6.4 Usabilitas dan Kompatibilitas (Usability & Compatibility)
-
-| ID | Kategori ISO 25010 | Deskripsi Kebutuhan | Target Metrik Terukur | Metode Verifikasi |
-| :--- | :--- | :--- | :--- | :--- |
-| **NFR-12** | *Operability & Learnability* | Antarmuka pencatatan harus mudah dipahami oleh petugas/relawan baru dengan jumlah langkah seminimal mungkin untuk menyelesaikan 1 transaksi donasi. | Petugas baru dapat mencatat 1 transaksi tunai dalam waktu **$\le 30$ detik** setelah pelatihan singkat 10 menit; skor *System Usability Scale* (SUS) **$\ge 75$**. | Pengujian penerimaan pengguna (*User Acceptance Testing* / UAT bersama petugas). |
-| **NFR-13** | *Compatibility & Appropriateness* | Antarmuka web harus responsif dan kompatibel pada berbagai ukuran layar perangkat lapangan serta peramban modern. | Tampilan tidak terpotong (*no horizontal scrolling*) pada resolusi lebar layar mulai dari **360px (Smartphone)**, **768px (Tablet)**, hingga **1366px+ (Laptop)** pada Chrome, Edge, dan Safari (2 versi utama terakhir). | Pengujian lintas perangkat dan peramban (*Cross-Browser & Responsive Testing*). |
-| **NFR-14** | *Interoperability* | Pertukaran data dengan subsistem lain (Rekonsiliasi, CRM Donatur, Operasional Acara) harus mematuhi standar skema API BMTZ. | **100% payload JSON** yang dikirim dan diterima lulus validasi skema *OpenAPI 3.0 / JSON Schema* yang disepakati. | Pengujian kontrak API (*Contract Testing*). |
-
-### 6.5 Kemudahan Pemeliharaan dan Portabilitas (Maintainability & Portability)
-
-| ID | Kategori ISO 25010 | Deskripsi Kebutuhan | Target Metrik Terukur | Metode Verifikasi |
-| :--- | :--- | :--- | :--- | :--- |
-| **NFR-15** | *Modularity & Modifiability* | Kode program dan konfigurasi lingkungan (URL API, kunci publik, batas retry) harus dipisahkan melalui variabel lingkungan (*environment variables*). | Perubahan endpoint server atau parameter waktu retry dapat dilakukan tanpa mengubah kode sumber logika bisnis (0 baris kode logika diubah saat migrasi *staging* ke *production*). | Inspeksi struktur repositori dan konfigurasi deployment. |
-| **NFR-16** | *Testability* | Komponen yang bergantung pada layanan eksternal (seperti API Sistem Pusat dan QRIS) harus dirancang modular sehingga dapat diuji menggunakan *mock/stub*. | Cakupan pengujian unit (*Unit Test Coverage*) pada modul validasi transaksi, kalkulasi rekap, dan antrean sinkronisasi minimal **80%**. | Eksekusi *automated unit test* dan laporan *code coverage*. |
-| **NFR-17** | *Integrity / Server Validation* | Seluruh aturan validasi data pada Bab 5.2 wajib dijalankan ulang pada sisi server (*server-side validation*) agar tidak dapat ditembus melalui pemanggilan API langsung. | **100% payload tidak valid** yang dikirim langsung via Postman/cURL (tanpa melalui UI) ditolak oleh server dengan kode `HTTP 400/422`. | Pengujian API secara langsung (*Direct API Negative Testing*). |
-
----
-
-## 7. Aturan Bisnis dan Penanganan Pengecualian
-
-### 7.1 Aturan Bisnis Kandidat
-
-| ID | Aturan Bisnis | Hal yang Perlu Dikonfirmasi |
-| :--- | :--- | :--- |
-| **BR-01** | Setiap transaksi wajib terhubung dengan satu `session_id` dan `booth_id` yang berstatus `OPEN`. | Apakah transaksi susulan boleh diinput setelah sesi ditutup? |
-| **BR-02** | Data yang tersimpan di lokal tidak otomatis berarti pembayaran non-tunai telah masuk ke rekening BMTZ sebelum diverifikasi oleh Subsistem Rekonsiliasi. | Bagaimana SOP verifikasi cepat untuk QRIS statis dan struk EDC di booth? |
-| **BR-03** | Transaksi berstatus `PENDING_SYNC` harus dihitung secara terpisah atau diberi penanda jelas pada laporan penutupan sesi. | Bagaimana tampilan pada berita acara jika saat tutup sesi sinyal masih mati total? |
-| **BR-04** | Pencegahan transaksi duplikat menggunakan `client_transaction_id` (UUID v4) sebagai kunci idempotensi di sisi server pusat. | Apakah sistem perlu menolak otomatis jika ada donatur yang sama berdonasi dua kali di menit yang sama? |
-| **BR-05** | Transaksi yang sudah tersimpan tidak boleh dihapus permanen (*hard delete*); pembatalan hanya boleh mengubah status menjadi `VOIDED` dengan otorisasi Koordinator. | Apakah petugas boleh mengedit salah ketik nama donatur tanpa otorisasi koordinator? |
-| **BR-06** | Perhitungan `system_cash_amount` pada saat serah-terima hanya menjumlahkan saldo awal (`opening_cash`) ditambah transaksi bermetode `CASH` yang berstatus `PAID`. | Apakah uang kembalian selalu disediakan oleh BMTZ di awal sesi? |
-| **BR-07** | Apabila terdapat selisih (`discrepancy_amount != 0`) antara uang fisik dan catatan sistem saat serah-terima, kolom alasan selisih (`discrepancy_note`) wajib diisi sebelum sesi dapat ditutup. | Bagaimana batas toleransi dan prosedur penyelesaian selisih kurang di BMTZ? |
-| **BR-08** | Apabila sesi ditutup ketika masih terdapat transaksi `PENDING_SYNC`, status sesi menjadi `PROVISIONAL_CLOSE` sampai seluruh transaksi berhasil disinkronkan. | Berapa batas waktu maksimal (SLA) sinkronisasi setelah acara selesai? |
-
-### 7.2 Skenario Pengecualian
-1. Koneksi terputus tepat sebelum petugas menekan tombol simpan $\rightarrow$ *Sistem otomatis beralih menyimpan ke IndexedDB lokal (`PENDING_SYNC`)*.
-2. Koneksi terputus saat payload sinkronisasi sedang dikirim $\rightarrow$ *Sistem menandai `FAILED_SYNC` dan menjadwalkan retry otomatis*.
-3. Sistem pusat berhasil menerima transaksi tetapi respons HTTP terputus sebelum sampai ke perangkat $\rightarrow$ *Saat perangkat melakukan retry, server mengenali `client_transaction_id` yang sama dan mengembalikan respons sukses tanpa menduplikasi data*.
-4. Pembayaran digital (QRIS) diklaim berhasil oleh donatur saat koneksi perangkat petugas offline $\rightarrow$ *Petugas memeriksa bukti berhasil di layar HP donatur, mencatat nomor referensi/RRN, dan memilih metode `QRIS` dengan status konfirmasi lapangan*.
-5. Pengguna memasukkan nominal negatif, nol, atau karakter huruf pada kolom nominal $\rightarrow$ *Validasi form menolak input secara instan dan menampilkan pesan kesalahan*.
-6. Sesi akan ditutup ketika masih ada transaksi yang belum tersinkron $\rightarrow$ *Sistem menampilkan peringatan dan menyimpan penutupan sebagai `PROVISIONAL_CLOSE`*.
-7. Terjadi selisih antara nominal tercatat dan uang tunai fisik $\rightarrow$ *Sistem membuka kolom wajib `discrepancy_note` dan menandai serah-terima untuk ditinjau Keuangan*.
-8. Pengguna tanpa wewenang mencoba mengakses menu pengesahan serah-terima atau pembatalan transaksi $\rightarrow$ *Sistem menolak akses (`HTTP 403 Forbidden`)*.
-
----
-
-## 8. Kriteria Penerimaan dan Verifikasi
-
-### 8.1 Prinsip Verifikasi
-Setiap kebutuhan yang telah disetujui harus dapat diverifikasi dengan metode yang sesuai (Pengujian, Inspeksi, Analisis, atau Demonstrasi).
-
-### 8.2 Skenario Verifikasi Awal
-
-| ID Uji | Kebutuhan | Kondisi dan Tindakan | Hasil yang Diharapkan |
+| ID | Topik | Status | Usulan penyusun |
 | :--- | :--- | :--- | :--- |
-| **TC-01** | FR-01, Bab 5.2 | Pengguna memasukkan transaksi donasi dengan seluruh field wajib valid (`amount >= 1000`, metode `CASH`). | Transaksi berhasil disimpan dalam waktu $\le 1$ detik dan muncul di daftar riwayat sesi. |
-| **TC-02** | FR-01, Bab 5.2 | Pengguna memasukkan transaksi dengan `amount = 0` atau mengosongkan `payment_ref_no` saat memilih `QRIS`. | Sistem menolak penyimpanan dan menampilkan pesan kesalahan spesifik pada field yang salah. |
-| **TC-03** | FR-04, NFR-05 | Perangkat diatur ke *Airplane Mode* (offline) dan pengguna menyimpan transaksi valid. | Transaksi tersimpan di IndexedDB lokal dengan status `PENDING_SYNC` dan tidak hilang saat browser di-*refresh*. |
-| **TC-04** | FR-05 | Transaksi baru disimpan saat offline dan belum dikirim ke sistem pusat. | Sistem menampilkan badge `PENDING_SYNC` (bukan `SYNCED`) dan menambah penghitung antrean di header. |
-| **TC-05** | FR-06, NFR-10 | Koneksi diaktifkan kembali pada perangkat yang memiliki 5 transaksi `PENDING_SYNC`. | Sistem mengirim antrean ke API pusat dan memperbarui status menjadi `SYNCED` beserta waktu sinkronisasi. |
-| **TC-06** | FR-07, NFR-07 | Payload transaksi dengan `client_transaction_id` yang sama dikirim 3 kali berturut-turut ke endpoint API. | Database server pusat hanya mencatat 1 baris transaksi, dan API mengembalikan status sukses idempoten. |
-| **TC-07** | FR-08, BR-07 | Petugas dan Koordinator mencatat serah-terima tunai dengan selisih Rp50.000. | Sistem mewajibkan pengisian `discrepancy_note`, menghitung selisih otomatis, dan menyimpan catatan serah-terima. |
-| **TC-08** | FR-10, FR-11 | Pengguna membuka tab Rekap & Riwayat pada sesi aktif. | Sistem menampilkan total donasi secara akurat yang terpilah antara `CASH`, `QRIS`, dan `CARD`. |
-| **TC-09** | FR-14, NFR-01 | Pengguna dengan peran `PETUGAS_BOOTH` mencoba mengesahkan penerimaan uang sebagai Koordinator. | Sistem menolak tindakan dan menampilkan pesan akses ditolak. |
-| **TC-10** | FR-16, NFR-14 | Sistem mengirimkan payload sinkronisasi ke endpoint API Pusat. | Payload sesuai dengan skema kontrak JSON API yang disepakati. |
-| **TC-11** | NFR-17 | Permintaan dengan `amount = -50000` dikirim langsung ke API menggunakan Postman (melewati UI). | Server menolak permintaan dengan status `HTTP 422 Unprocessable Entity`. |
-| **TC-12** | FR-13, BR-08 | Sesi ditutup ketika masih ada 2 transaksi berstatus `PENDING_SYNC`. | Sistem menampilkan peringatan kepada petugas dan mencatat status sesi sebagai `PROVISIONAL_CLOSE`. |
+| **OI-01** | Berapa rata-rata transaksi donasi per jam pada acara puncak luring? | `TBD` (wawancara Minggu 2) | Hasilnya mengisi dasar `NFR-PER-02` dan `NFR-PER-03` |
+| **OI-02** | Perangkat apa yang dipakai petugas: milik BMTZ atau HP pribadi? | `TBD` (wawancara Minggu 2) | Menentukan `ASM-01` dan kebijakan enkripsi perangkat |
+| **OI-03** | Bagaimana penanganan selisih uang tunai fisik dan catatan sistem saat serah terima? | `TBD` (wawancara Minggu 2) | Melengkapi aturan `FR-011` |
+| **OI-04** | Apakah QRIS bersifat statis atau dinamis per transaksi? | `TBD` (wawancara Minggu 2) | Menentukan `IF-02` dan `CR-CAND-01` |
+| **OI-05** | System Administrator (penugasan booth, konfigurasi API key, monitoring error log sinkronisasi) tidak memiliki FR | Terbuka | Tambahkan FR atau nyatakan di luar lingkup |
+| **OI-06** | Program peruntukan ada pada form (Layar 1, `FR-002`) tetapi tidak ada field pada entitas `donations` | Terbuka | Tambahkan atribut `program_id` atau hapus dari form |
+| **OI-07** | *e-Receipt* (`FR-012`) memakai Notification Gateway, tetapi tidak ada pada daftar antarmuka SRS v1.0.0 | Terbuka | `IF-05` ditambahkan sebagai usulan; timeout dan retry menunggu konfirmasi |
+| **OI-08** | Laporan “per acara” (`FR-013`) tidak punya atribut acara pada `booth_sessions` | Terbuka | Tambahkan `event_ref_id` (rujukan ke Subsistem Relawan dan Operasional Acara) |
+| **OI-09** | Aktor “Admin Booth” pada user story `FR-006` SRS v1.0.0 tidak ada pada daftar peran | Terbuka | Dipetakan sementara ke Koordinator Lapangan dan Staf Keuangan Pusat |
+| **OI-10** | Kamus data menandai `assigned_officer_id`, `from_user_id`, dan `to_user_id` sebagai foreign key, sedangkan batas sistem melarang foreign key lintas database | Terbuka | Diperlakukan sebagai rujukan API tanpa foreign key (ERD 3.5) |
+| **OI-11** | Arti dan aturan `CONFLICT` (`sync_status`) dan `RECONCILED` (`session_status`) belum didefinisikan; layar antrean memakai `FAILED` sedangkan `FR-008` mengembalikan status ke `PENDING` | Terbuka | Tetapkan diagram status final pada walkthrough |
+| **OI-12** | Format kontak: kamus data memakai E.164 (`+62…`), sedangkan contoh layar memakai `081234567890` | Terbuka | Aplikasi menormalkan nomor lokal ke E.164 sebelum disimpan |
+| **OI-13** | RTM SRS v1.0.0 merujuk `Task_Deduplicate` dan `Task_IssueReceipt` yang tidak ada pada BPMN *as-is* | Terselesaikan di dokumen ini | RTM memakai ID task `T-01` sampai `T-07` dan menandai `FR-012` sebagai kebutuhan baru |
+| **OI-14** | Nama “Endy Muhardin” tercantum sebagai PIC BMTZ sekaligus dosen pembimbing pada tabel persetujuan | Terbuka | Konfirmasi nama dan peran sebelum *sign-off* |
 
-### 8.3 Kriteria Persetujuan
-SRS dapat ditetapkan sebagai *baseline* apabila seluruh kebutuhan memiliki ID unik, kamus data dan aturan validasi telah disepakati bersama tim pengembang subsistem lain, UI mockup telah ditinjau oleh perwakilan operasional BMTZ, dan metrik NFR telah disetujui.
+#### 5.4.2 Kandidat change request
 
----
+| ID | Judul | Deskripsi | Status |
+| :--- | :--- | :--- | :--- |
+| **CR-CAND-01** | Otomasi QRIS dinamis | Mengganti QRIS statis manual dengan QRIS dinamis lewat API Artivisi langsung di layar tablet booth | Diajukan pada perancangan Minggu 5 |
+| **CR-CAND-02** | Bluetooth POS thermal printer | Cetak struk nota fisik di lokasi booth untuk donatur sepuh | Kandidat roadmap perbaikan |
 
-## 9. Matriks Keterlacakan Awal (RTM)
+### 5.5 Pemetaan ke ISO/IEC/IEEE 29148
 
-| ID Kebutuhan | Tujuan Bisnis | Proses Bisnis & Data Terkait | UI Mockup Terkait | Verifikasi Awal | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **FR-01** | BG-01 | BP-02, Tabel `transactions` | Mockup 2 | TC-01, TC-02 | Kandidat |
-| **FR-02** | BG-01, BG-02 | BP-02, Tabel `transactions` | Mockup 2, Mockup 3 | Inspeksi data & TC-01 | Kandidat |
-| **FR-03** | BG-01 | BP-02, Tabel `transactions` | Mockup 2 | TC-01, TC-02 | Kandidat |
-| **FR-04** | BG-01, BG-02 | BP-02, Tabel `sync_queues` | Mockup 2 | TC-03 | Kandidat |
-| **FR-05** | BG-02, BG-03 | BP-03, Tabel `transactions` | Mockup 2, Mockup 3 | TC-04 | Kandidat |
-| **FR-06** | BG-03 | BP-03, Tabel `sync_queues` | Mockup 3 | TC-05 | Kandidat |
-| **FR-07** | BG-02 | BP-03, Tabel `transactions` | Mockup 2, Mockup 3 | TC-06 | Kandidat |
-| **FR-08** | BG-04 | BP-04, Tabel `cash_handovers` | Mockup 4 | TC-07 | Kandidat |
-| **FR-09** | BG-04 | BP-04, Tabel `cash_handovers`, `audit_logs` | Mockup 4 | Inspeksi & TC-07 | Kandidat |
-| **FR-10** | BG-05 | BP-04, Tabel `transactions` | Mockup 3, Mockup 4 | TC-08 | Kandidat |
-| **FR-11** | BG-05 | BP-04, Tabel `transactions` | Mockup 3, Mockup 4 | TC-08 | Kandidat |
-| **FR-12** | BG-01, BG-05 | BP-02, Tabel `transactions` | Mockup 3 | Pengujian pencarian | Kandidat |
-| **FR-13** | BG-05 | BP-01, BP-04, Tabel `booth_sessions` | Mockup 1, Mockup 4 | TC-12 | Kandidat |
-| **FR-14** | BG-01, BG-04 | BP-01, BP-04 | Mockup 1, Mockup 4 | TC-09 | Kandidat |
-| **FR-15** | BG-02, BG-04 | BP-02, Tabel `audit_logs` | Mockup 3 | Pengujian audit trail | Kandidat |
-| **FR-16** | BG-03, BG-06 | BP-03, Tabel `sync_queues` | Mockup 3 | TC-10 | Kandidat |
-| **NFR-01–04** | BG-02, BG-04 | Seluruh Proses & Tabel | Seluruh Mockup | Pengujian keamanan | Kandidat |
-| **NFR-05–08** | BG-02, BG-03 | BP-02, BP-03 | Mockup 2, Mockup 3 | TC-03, TC-06 | Kandidat |
-| **NFR-09–11** | BG-01, BG-03 | BP-02, BP-03 | Mockup 2, Mockup 3 | Pengujian kinerja | Kandidat |
-| **NFR-12–17** | BG-01, BG-06 | Seluruh Proses | Seluruh Mockup | TC-10, TC-11 & UAT | Kandidat |
-
----
-
-## 10. Isu Terbuka dan Validasi
-
-| ID | Isu yang Perlu Digali | Bukti atau Keputusan yang Dibutuhkan |
+| Klausul 29148:2018 | Isi | Bagian dokumen ini |
 | :--- | :--- | :--- |
-| **OI-01** | Bagaimana proses penerimaan donasi berjalan saat ini di lapangan? | Observasi proses aktual & catatan wawancara bersama tim operasional BMTZ. |
-| **OI-02** | Apakah formulir kertas atau spreadsheet masih digunakan sebagai cadangan? | Contoh dokumen operasional & konfirmasi narasumber. |
-| **OI-03** | Bagaimana konfirmasi pembayaran tunai, QRIS, dan kartu dilakukan saat sinyal buruk? | Prosedur resmi untuk setiap metode pembayaran. |
-| **OI-04** | Bagaimana sistem menangani pembayaran digital *unconfirmed*? | Aturan status transaksi dan pembayaran antara Subsistem Luring dan Rekonsiliasi. |
-| **OI-05** | Bagaimana alur serah-terima tunai (petugas $\rightarrow$ koordinator $\rightarrow$ keuangan)? | Alur kerja, dokumen pendukung, dan pihak berwenang. |
-| **OI-06** | Bagaimana selisih antara uang tunai fisik dan catatan ditangani? | Prosedur pemeriksaan dan persetujuan selisih. |
-| **OI-07** | Bagaimana data donatur dihubungkan dengan transaksi di sistem pusat? | Kontrak API dan aturan data minimum donatur. |
-| **OI-08** | Apakah bukti donasi elektronik (WhatsApp/Email) dikirim oleh perangkat lokal atau oleh Server Pusat setelah sinkron? | Keputusan arsitektur pengiriman notifikasi bukti donasi. |
-| **OI-09** | Siapa yang boleh mengoreksi atau membatalkan transaksi? | Matriks kewenangan & prosedur persetujuan. |
-| **OI-10** | Bagaimana transaksi duplikat & konflik sinkronisasi diselesaikan? | Persetujuan aturan deduplikasi berbasis UUID (`client_transaction_id`). |
-| **OI-11** | Bagaimana penutupan sesi dilakukan jika ada transaksi *pending*? | Kebijakan penutupan sesi sementara (`PROVISIONAL_CLOSE`). |
+| **9.6.1** | Pendahuluan: tujuan, lingkup, perspektif produk, fungsi produk, karakteristik pengguna, batasan, asumsi dan prioritas | 1.1 sampai 1.8 |
+| **9.6.2** | Referensi | Bab 2 |
+| **9.6.3** | Antarmuka eksternal | 3.1 |
+| **9.6.3** | Fungsi | 3.2 |
+| **9.6.3** | Kegunaan | 3.3 |
+| **9.6.3** | Kinerja | 3.4 |
+| **9.6.3** | Basis data logis | 3.5 |
+| **9.6.3** | Batasan desain | 3.6 |
+| **9.6.3** | Kepatuhan pada standar | 3.7 |
+| **9.6.3** | Atribut sistem perangkat lunak | 3.8 |
+| **9.6.3** | Informasi pendukung | 3.9 |
+| **9.6.4** | Verifikasi | Bab 4 |
+| **9.6.5** | Lampiran | Bab 5 |
+| **8.5.2** | Karakteristik kebutuhan individual (ID, prioritas, sumber, acceptance criteria) | 3.2.2 dan 5.3 |
 
----
+### 5.6 Persetujuan
 
-## 11. Pengelolaan Perubahan Kebutuhan
+| Peran | Nama | Jabatan / pihak | Status persetujuan | Tanggal |
+| :--- | :--- | :--- | :--- | :--- |
+| **PIC Donasi dan Operasional** | Endy Muhardin / Staf BMTZ | Stakeholder Baitulmal Tazkia | Menunggu walkthrough | `TBD` |
+| **Dosen Pembimbing / Penguji** | Endy Muhardin | STMIK Tazkia | Review dosen | 04/11/2026 |
+| **Ketua Kelompok 6** | Perwakilan mahasiswa | Tim Pengembangan Luring | Disetujui | 04/11/2026 |
+| **Arsitek Tim Pendamping** | Tim Semester 5 (MISI.501) | Tim Pendamping / Mentor | Review RC-1 | 04/11/2026 |
 
-Setiap perubahan kebutuhan setelah dokumen ini disusun harus dicatat dan ditinjau melalui prosedur berikut:
-1. Mencatat perubahan beserta alasan dan sumbernya pada tabel Kontrol Dokumen.
-2. Mengidentifikasi ID kebutuhan (FR/NFR), skema tabel, atau UI Mockup yang terdampak.
-3. Menilai dampaknya terhadap proses bisnis, antarmuka API antarkelompok, skema data, implementasi, dan skenario pengujian.
-4. Memperbarui ID, status, prioritas, serta matriks keterlacakan (RTM) jika diperlukan.
-5. Memperoleh persetujuan dari dosen pengampu / koordinator proyek / perwakilan stakeholder.
-6. Memperbarui versi dokumen dan riwayat perubahan.
+> Status persetujuan di atas berasal dari SRS v1.0.0 (4 November 2026) dan belum diperbarui untuk versi 1.1.0.
 
----
+### 5.7 Notasi BPMN 2.0 XML (as-is)
+Representasi proses *as-is* dalam XML BPMN 2.0 yang dapat dibuka di `demo.bpmn.io`. Diagram pada Gambar 1.1 adalah padanannya dalam Mermaid.
 
-## 12. Penutup
-
-SRS versi 0.2 ini telah dilengkapi dengan **Format Outline**, **Analisis Proses Bisnis (As-Is, To-Be, & BPMN Swimlane)**, **Spesifikasi Field, Tipe Data, dan Aturan Validasi (Kamus Data)**, **Rancangan UI Mockup (Wireframe)**, serta **Metrik Kebutuhan Nonfungsional (NFR)** yang terukur mengacu pada ISO/IEC/IEEE 29148:2018 dan ISO/IEC 25010:2023. Langkah selanjutnya adalah memvalidasi kebutuhan ini bersama stakeholder dan menggunakannya sebagai acuan pengembangan Subsistem Penerimaan Donasi Luring BMTZ.
-
-*Akhir Dokumen — BMTZ-SRS-OFFLINE-001, Versi 0.2.*
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_DonasiLuring" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_01">
+    <bpmn:participant id="Participant_Baitulmal" name="Baitulmal Tazkia - Penerimaan Donasi Luring (AS-IS)" processRef="Process_ASIS_Donasi" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ASIS_Donasi" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_01">
+      <bpmn:lane id="Lane_Petugas" name="Petugas Booth">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TerimaUang</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CatatKertas</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SerahKoordinator</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Koordinator" name="Koordinator Lapangan">
+        <bpmn:flowNodeRef>Task_HitungFisik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SerahKeuangan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Keuangan" name="Bagian Keuangan">
+        <bpmn:flowNodeRef>Task_TerimaSetoran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RekapManual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Donatur Datang ke Booth">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_TerimaUang" name="Menerima Uang / QRIS Statis">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_CatatKertas" name="Mencatat Donasi pada Kertas / Form Nota">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_SerahKoordinator" name="Menyerahkan Fisik Uang ke Koordinator di Akhir Sesi">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_HitungFisik" name="Menghitung &amp; Rekap Total Uang Tunai">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_SerahKeuangan" name="Setor Kas ke Bagian Keuangan Pusat">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_TerimaSetoran" name="Memverifikasi Setoran Kas">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_RekapManual" name="Entry Ulang Data Form Kertas ke Spreadsheet">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_1" name="Donasi Terbuka di Spreadsheet">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_TerimaUang" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_TerimaUang" targetRef="Task_CatatKertas" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_CatatKertas" targetRef="Task_SerahKoordinator" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_SerahKoordinator" targetRef="Task_HitungFisik" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_HitungFisik" targetRef="Task_SerahKeuangan" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_SerahKeuangan" targetRef="Task_TerimaSetoran" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_TerimaSetoran" targetRef="Task_RekapManual" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_RekapManual" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>
+```
