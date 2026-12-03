@@ -53,7 +53,7 @@ flowchart TD
 | FORMULIR INPUT PENERIMAAN DONASI                              |
 |                                                               |
 | [ ] Donatur Anonim (Hamba Allah)                              |
-| Nama Donatur*       : [ Ahmad Fauzi                        ]  |
+| Nama Donatur*       : [ fuad                               ]  |
 | No. HP / WhatsApp   : [ 081234567890                       ]  |
 | Email (Opsional)    : [ ahmad@email.com                    ]  |
 |                                                               |
@@ -347,7 +347,7 @@ flowchart TD
 +-------------------------------------------------------------------+
 | LAPORAN & RINGKASAN PENUTUPAN SESI BOOTH                          |
 +-------------------------------------------------------------------+
-| Pilih Sesi : [ #BOOTH-01 | 03 Des 2026 | Petugas: Budi       v ]  |
+| Pilih Sesi : [ #BOOTH-01 | 03 Des 2026 | Petugas: jusan      v ]  |
 | Status Sesi: DITUTUP   |  Sinkronisasi: 14/15 Tersinkron (!)      |
 +-------------------------------------------------------------------+
 | REKAPITULASI PER METODE PEMBAYARAN                                |
